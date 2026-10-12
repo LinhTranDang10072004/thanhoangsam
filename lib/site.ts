@@ -6,6 +6,10 @@ export const site = {
   email: "thanhhoangsam36@gmail.com",
   address: "Núi Báo, xã Vĩnh Hùng, huyện Vĩnh Lộc, Thanh Hóa",
   hours: "8:00 – 20:00, tất cả các ngày",
+  zalo: "https://zalo.me/0359821856",
+  tiktok: "https://www.tiktok.com/@thanhhoangsam",
+  facebook: "https://www.facebook.com/thanhhoangsam",
+  messenger: "https://m.me/thanhhoangsam",
   disclaimer:
     "Sản phẩm là thực phẩm, không phải thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
 };

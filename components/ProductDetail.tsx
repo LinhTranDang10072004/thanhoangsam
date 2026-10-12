@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { priceQuote, products, vnd, type Product } from "@/lib/data";
+import { priceQuote, products, productSpecs, vnd, type Product } from "@/lib/data";
 import { useCart } from "./CartProvider";
 import ProductCard from "./ProductCard";
 import Product360Viewer from "./Product360Viewer";
@@ -22,6 +22,11 @@ import {
   Check,
   ArrowRight,
   Info,
+  FlaskConical,
+  Users,
+  AlertTriangle,
+  Snowflake,
+  BadgeCheck,
 } from "lucide-react";
 
 // Dữ liệu hướng dẫn cách dùng có hình ảnh minh họa chi tiết từng bước
@@ -132,30 +137,31 @@ const usageGuides: Record<
   "sam-bao-mat-ong": [
     {
       step: "01",
-      title: "Khuấy đều hũ sâm",
-      desc: "Dùng thìa gỗ hoặc thìa sứ khuấy nhẹ để các lát sâm hòa quyện đều cùng mật ong rừng nguyên chất sánh mịn.",
+      title: "Lấy lát sâm bằng thìa sạch",
+      desc: "Dùng thìa sạch, khô lấy lát sâm ra khỏi lọ. Đậy kín nắp ngay sau khi lấy để giữ trọn hương vị.",
       image: "/images/1790691442119_2251207849705082306_2251207849705082306_aedb7d95c80a1affc750e1ba7ce42898.jpg",
     },
     {
       step: "02",
-      title: "Pha nước ấm 45°C",
-      desc: "Múc 1–2 thìa mật ong sâm kèm lát sâm pha với 150ml nước ấm 40°C–50°C (không dùng nước sôi làm giảm enzyme mật ong).",
+      title: "Ăn vào buổi sáng",
+      desc: "Trẻ em từ 6 tuổi: sáng ăn 3–4 lát sâm. Người lớn: sáng ăn 4–6 lát sâm. Không dùng cho trẻ dưới 6 tuổi và phụ nữ mang thai.",
       image: "/images/1790691442144_2251207849705082306_2251207849705082306_7c4ce215dbe2225f393b15647133cb84.jpg",
     },
     {
       step: "03",
-      title: "Thưởng thức buổi sáng",
-      desc: "Uống vào sáng sớm trước ăn hoặc khi mệt mỏi để bổ phế, nhuận tràng, tăng sức đề kháng và tràn đầy sinh lực cả ngày.",
+      title: "Bảo quản ngăn mát",
+      desc: "Bảo quản nơi khô ráo, thoáng mát, tránh ánh sáng trực tiếp. Khi đã mở lọ nên cho vào ngăn mát tủ lạnh.",
       image: "/images/1790691442168_2251207849705082306_2251207849705082306_051a85d7dfd861e704025cb3efdbb529.jpg",
     },
   ],
 };
 
 export default function ProductDetail({ product }: { product: Product }) {
+  const spec = productSpecs[product.slug];
   const [vi, setVi] = useState(0);
   const [qty, setQty] = useState(1);
   const [viewMode, setViewMode] = useState<"360" | "standard">("360");
-  const [activeTab, setActiveTab] = useState<"usage" | "info" | "cert">("usage");
+  const [activeTab, setActiveTab] = useState<"usage" | "info" | "cert">(spec ? "info" : "usage");
   const { add } = useCart();
   const router = useRouter();
   const variant = product.variants[vi] || product.variants[0];
@@ -464,6 +470,9 @@ export default function ProductDetail({ product }: { product: Product }) {
           </div>
         )}
 
+        {/* ═══ THÔNG TIN CÔNG BỐ CHÍNH THỨC TRÊN NHÃN (nếu có) ═══ */}
+        {activeTab === "info" && spec && <OfficialInfo name={product.name} spec={spec} />}
+
         {/* ═══ TAB 2: MÔ TẢ CHI TIẾT & BẢNG THÔNG SỐ ═══ */}
         {activeTab === "info" && (
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 animate-in fade-in items-start">
@@ -636,6 +645,132 @@ export default function ProductDetail({ product }: { product: Product }) {
           ))}
         </div>
       </section>
+    </div>
+  );
+}
+
+// ── Khối thông tin công bố chính thức trên nhãn sản phẩm ──
+function OfficialInfo({ name, spec }: { name: string; spec: import("@/lib/data").ProductSpec }) {
+  return (
+    <div className="mt-8 space-y-5 animate-in fade-in">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b border-[var(--gold)]/30 pb-3">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
+            Thông tin công bố trên nhãn
+          </p>
+          <h3 className="text-lg sm:text-xl font-black text-[var(--red)] uppercase">Thông tin {name}</h3>
+        </div>
+        {spec.legal && (
+          <div className="flex flex-wrap gap-2">
+            {spec.legal.map((l) => (
+              <span
+                key={l.label}
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800"
+              >
+                <BadgeCheck className="h-3.5 w-3.5" />
+                {l.label}: <span className="font-mono">{l.value}</span>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* Thành phần */}
+        {spec.ingredients && (
+          <div className="rounded-2xl border border-[var(--gold)]/40 bg-white p-5 shadow-sm">
+            <h4 className="flex items-center gap-2 text-sm font-bold text-[var(--red)]">
+              <FlaskConical className="h-4 w-4 text-[var(--gold)]" /> Thành phần
+            </h4>
+            <div className="mt-3 space-y-3">
+              {spec.ingredients.map((ing) => (
+                <div key={ing.name}>
+                  <div className="flex justify-between text-sm">
+                    <span className="font-semibold text-stone-800">{ing.name}</span>
+                    <span className="font-black text-[var(--red)]">{ing.percent}</span>
+                  </div>
+                  <div className="mt-1 h-2 rounded-full bg-stone-100 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[var(--gold)] to-amber-500"
+                      style={{ width: ing.percent }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Hướng dẫn sử dụng */}
+        {spec.dosage && (
+          <div className="rounded-2xl border border-[var(--gold)]/40 bg-white p-5 shadow-sm">
+            <h4 className="flex items-center gap-2 text-sm font-bold text-[var(--red)]">
+              <Utensils className="h-4 w-4 text-[var(--gold)]" /> Hướng dẫn sử dụng
+            </h4>
+            <div className="mt-3 divide-y divide-stone-100">
+              {spec.dosage.map((d) => (
+                <div key={d.who} className="flex justify-between gap-3 py-2.5 text-sm">
+                  <span className="text-stone-600">{d.who}</span>
+                  <span className="font-bold text-stone-900 text-right">{d.amount}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Công dụng */}
+        {spec.benefits && (
+          <div className="rounded-2xl border border-[var(--gold)]/40 bg-white p-5 shadow-sm">
+            <h4 className="flex items-center gap-2 text-sm font-bold text-[var(--red)]">
+              <Sparkles className="h-4 w-4 text-[var(--gold)]" /> Công dụng
+            </h4>
+            <p className="mt-2 text-sm leading-relaxed text-stone-700">{spec.benefits}</p>
+          </div>
+        )}
+
+        {/* Đối tượng sử dụng */}
+        {spec.targetUsers && (
+          <div className="rounded-2xl border border-[var(--gold)]/40 bg-white p-5 shadow-sm">
+            <h4 className="flex items-center gap-2 text-sm font-bold text-[var(--red)]">
+              <Users className="h-4 w-4 text-[var(--gold)]" /> Đối tượng sử dụng
+            </h4>
+            <p className="mt-2 text-sm leading-relaxed text-stone-700">{spec.targetUsers}</p>
+          </div>
+        )}
+
+        {/* Bảo quản & Lưu ý */}
+        {(spec.storage || spec.notes) && (
+          <div className="rounded-2xl border border-sky-200 bg-sky-50/60 p-5 shadow-sm">
+            <h4 className="flex items-center gap-2 text-sm font-bold text-sky-900">
+              <Snowflake className="h-4 w-4 text-sky-600" /> Hướng dẫn bảo quản
+            </h4>
+            {spec.storage && <p className="mt-2 text-sm leading-relaxed text-stone-700">{spec.storage}</p>}
+            {spec.notes && (
+              <ul className="mt-2 space-y-1 text-sm text-stone-700">
+                {spec.notes.map((n) => (
+                  <li key={n}>
+                    <b className="text-sky-900">Lưu ý:</b> {n}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {/* Cảnh báo */}
+        {spec.warnings && (
+          <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 shadow-sm">
+            <h4 className="flex items-center gap-2 text-sm font-bold text-amber-900">
+              <AlertTriangle className="h-4 w-4 text-amber-600" /> Thông tin cảnh báo, an toàn vệ sinh
+            </h4>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-stone-700">
+              {spec.warnings.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

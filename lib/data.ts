@@ -120,23 +120,62 @@ export const products: Product[] = [
   },
   {
     slug: "sam-bao-mat-ong",
-    name: "Sâm Báo ngâm mật ong rừng",
+    name: "Sâm Báo Mật Ong",
     type: "Sâm ngâm mật ong",
     audience: ["Người cao tuổi", "Nữ", "Nam", "Người tập thể thao"],
     needs: ["Bồi bổ cơ thể", "Tăng sức đề kháng", "Cải thiện giấc ngủ"],
     age: "3 năm tuổi",
     image: "/images/1790868372636_2251207849705082306_2251207849705082306_056f7e2751b3cd096b51624cd760c1d3.jpg",
-    summary: "Những lát sâm Báo tươi hòa quyện cùng mật ong rừng nguyên chất, vị ngọt thanh bổ dưỡng cho mọi nhà.",
+    summary: "Lát củ sâm Báo (95%) ngâm cùng mật ong (5%), bồi bổ cho người suy nhược, kém ăn, mới ốm dậy.",
     detail:
-      "Sâm Báo tươi sau khi làm sạch được thái lát mỏng đều tay và ngâm ủ cùng mật ong rừng hoa rừng tự nhiên. Tinh chất saponin kết hợp dưỡng chất mật ong giúp tăng cường sức đề kháng, bổ phế, giảm ho và phục hồi sinh lực nhanh chóng.",
+      "Bồi bổ sức khỏe cho người sức khỏe yếu, người kém ăn, người mới ốm dậy, người suy nhược thần kinh, giúp tiêu hóa tốt, nâng cao thể lực, giúp giảm mệt mỏi; hỗ trợ điều trị táo bón; hỗ trợ chữa bệnh đau dạ dày.",
     usage:
-      "Mỗi ngày dùng 1–2 lát sâm ngậm tan hoặc pha 1–2 thìa mật ong sâm cùng 150ml nước ấm 40°C–50°C uống vào buổi sáng trước bữa ăn.",
+      "Trẻ em từ 6 tuổi: sáng ăn 3–4 lát sâm. Người lớn: sáng ăn 4–6 lát sâm. Khi đã mở lọ nên cho vào ngăn mát tủ lạnh.",
     variants: [
       { label: "Hũ 280ml", price: 420000 },
       { label: "Hũ 500ml", price: 750000 },
     ],
   },
 ];
+
+/** Thông tin công bố chính thức trên nhãn sản phẩm (tra theo slug) */
+export type ProductSpec = {
+  ingredients?: { name: string; percent: string }[];
+  benefits?: string;
+  targetUsers?: string;
+  dosage?: { who: string; amount: string }[];
+  warnings?: string[];
+  storage?: string;
+  notes?: string[];
+  legal?: { label: string; value: string }[];
+};
+
+export const productSpecs: Record<string, ProductSpec> = {
+  "sam-bao-mat-ong": {
+    ingredients: [
+      { name: "Củ sâm Báo", percent: "95%" },
+      { name: "Mật ong", percent: "5%" },
+    ],
+    benefits:
+      "Bồi bổ sức khỏe cho người sức khỏe yếu, người kém ăn, người mới ốm dậy, người suy nhược thần kinh, giúp tiêu hóa tốt, nâng cao thể lực, giúp giảm mệt mỏi; hỗ trợ điều trị táo bón; hỗ trợ chữa bệnh đau dạ dày.",
+    targetUsers:
+      "Sản phẩm dùng cho trẻ từ 6 tuổi trở lên, người lớn bị suy nhược cơ thể, người kém ăn, mới ốm dậy cần phục hồi sức khỏe.",
+    dosage: [
+      { who: "Trẻ em từ 6 tuổi", amount: "Sáng ăn 3–4 lát sâm" },
+      { who: "Người lớn", amount: "Sáng ăn 4–6 lát sâm" },
+    ],
+    warnings: [
+      "Không sử dụng sản phẩm khi đã hết hạn, có hiện tượng mốc, mùi lạ, không mua sản phẩm khi vỏ bao bì và tem nhãn không còn nguyên vẹn.",
+      "Không dùng cho trẻ em dưới 6 tuổi, phụ nữ mang thai.",
+    ],
+    storage: "Bảo quản nơi khô ráo, thoáng mát, tránh ánh sáng trực tiếp.",
+    notes: ["Khi đã mở lọ nên cho vào ngăn mát tủ lạnh."],
+    legal: [
+      { label: "Giấy chứng nhận ATTP số", value: "162/2022/ATTP-CNĐK" },
+      { label: "Số công bố", value: "10/2022/DKSP" },
+    ],
+  },
+};
 
 export type Lot = {
   code: string;
@@ -190,11 +229,11 @@ export const lots: Lot[] = [
   },
   {
     code: "MO-2026-1002",
-    product: "Sâm Báo ngâm mật ong rừng",
+    product: "Sâm Báo Mật Ong",
     place: "Xưởng ngâm ủ truyền thống Vĩnh Lộc",
     harvest: "10/08/2026",
     packed: "25/09/2026",
-    note: "Lát sâm tươi 3 năm tuổi ngâm mật ong rừng tự nhiên.",
+    note: "Lát củ sâm Báo (95%) ngâm mật ong (5%). ATTP số 162/2022/ATTP-CNĐK.",
   },
 ];
 

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 import BottomNav from "@/components/BottomNav";
+import FloatingContact from "@/components/FloatingContact";
 import { CartProvider } from "@/components/CartProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 import { beVietnamLatin, beVietnamViet, playfair } from "@/lib/fonts";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main className="flex-1 pb-16 md:pb-0">{children}</main>
             <Footer />
             <ChatWidget />
+            <FloatingContact />
             <BottomNav />
           </CartProvider>
         </AuthProvider>
