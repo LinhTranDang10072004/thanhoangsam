@@ -60,7 +60,7 @@ export default function ChatWidget() {
     <>
       {/* Khung cửa sổ Chat AI */}
       {open && (
-        <div className="fixed right-3 sm:right-4 bottom-20 md:bottom-24 z-50 w-96 max-w-[94vw] overflow-hidden rounded-3xl border-3 border-[var(--gold)] bg-white shadow-2xl animate-in fade-in slide-in-from-bottom-5">
+        <div className="fixed right-3 sm:right-4 bottom-[120px] md:bottom-[64px] z-50 flex max-h-[calc(100dvh-140px)] w-96 max-w-[94vw] flex-col overflow-hidden rounded-3xl border-3 border-[var(--gold)] bg-white shadow-2xl animate-in fade-in slide-in-from-bottom-5">
           {/* Header với Nhân vật củ sâm */}
           <div className="flex items-center justify-between bg-gradient-to-r from-[var(--red)] via-[var(--red-dark)] to-[#3a0a10] px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
@@ -91,7 +91,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Vùng tin nhắn */}
-          <div className="h-88 space-y-3 overflow-y-auto p-4 text-sm bg-gradient-to-b from-[#fffbf2] to-white" aria-live="polite">
+          <div className="min-h-0 flex-1 h-80 space-y-3 overflow-y-auto p-4 text-sm bg-gradient-to-b from-[#fffbf2] to-white" aria-live="polite">
             {msgs.map((message, index) => (
               <div
                 key={index}
@@ -182,22 +182,22 @@ export default function ChatWidget() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="group fixed right-3 sm:right-4 bottom-18 md:bottom-6 z-50 flex items-center gap-2 rounded-full border-2 border-[var(--gold)] bg-gradient-to-r from-[var(--red)] to-[#4a0a10] p-1.5 pr-3.5 sm:pr-4 shadow-[0_8px_25px_rgba(155,17,30,0.45)] transition-all hover:scale-105 active:scale-95"
+        className="group fixed right-3 sm:right-4 bottom-[70px] md:bottom-3.5 z-50 flex items-center gap-1.5 rounded-full border-[1.5px] border-[var(--gold)] bg-gradient-to-r from-[var(--red)] to-[#4a0a10] p-[3px] pr-2.5 sm:pr-3 shadow-[0_6px_18px_rgba(155,17,30,0.45)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
         aria-label={open ? "Đóng tư vấn" : "Mở tư vấn AI củ sâm"}
       >
-        <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-[var(--gold)] bg-[#2a0508] shadow-inner">
-          <GinsengMascot className="h-10 w-10" animated={!open} />
-          <span className="absolute -top-1 -right-1 flex h-4 w-4">
+        <div className="relative flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[var(--gold)] bg-[#2a0508] shadow-inner">
+          <GinsengMascot className="h-[24px] w-[24px]" animated={!open} />
+          <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex h-4 w-4 rounded-full bg-emerald-500 border-2 border-white"></span>
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 border border-white"></span>
           </span>
         </div>
-        <div className="text-left">
-          <p className="text-xs font-black uppercase tracking-wider text-[var(--gold-light)] flex items-center gap-1">
+        <div className="text-left leading-none">
+          <p className="text-[10.5px] font-black uppercase tracking-wider text-[var(--gold-light)] flex items-center gap-0.5 leading-tight">
             <span>AI SÂM</span>
-            <Sparkles className="h-3 w-3 text-amber-300" />
+            <Sparkles className="h-2.5 w-2.5 text-amber-300" />
           </p>
-          <p className="text-[10px] font-bold text-amber-300 uppercase tracking-tight">SÂM TƯ VẤN 24/7</p>
+          <p className="text-[8.5px] font-bold text-amber-300 uppercase tracking-tight leading-tight">SÂM TƯ VẤN 24/7</p>
         </div>
       </button>
     </>

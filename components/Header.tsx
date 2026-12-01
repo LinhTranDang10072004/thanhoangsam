@@ -33,44 +33,44 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--gold)]/40 bg-[var(--red-dark)]/90 shadow-lg backdrop-blur-md">
       {/* Thanh thông tin trên cùng */}
-      <div className="bg-black/30 text-[11px] sm:text-xs text-[var(--gold-light)]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-3 sm:px-4 py-1">
+      <div className="bg-black/30 text-[10px] sm:text-[11px] text-[var(--gold-light)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-3 sm:px-4 py-0.5">
           <span className="truncate">Sâm Báo Vĩnh Lộc • Đệ Nhất Danh Sâm</span>
           <a href={`tel:${site.phoneTel}`} className="inline-flex items-center gap-1 hover:text-white shrink-0 font-bold ml-2">
-            <Phone size={11} /> <span className="hidden sm:inline">Hotline: </span>{site.phoneDisplay}
+            <Phone size={10} /> <span className="hidden sm:inline">Hotline: </span>{site.phoneDisplay}
           </a>
         </div>
       </div>
 
       {/* Thanh điều hướng chính */}
       <div className="bg-[var(--red)]/85">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 py-1.5">
           {/* Logo thương hiệu */}
-          <Link href="/" prefetch={true} className="flex items-center gap-2 shrink-0 transition hover:opacity-95">
+          <Link href="/" prefetch={true} className="flex items-center gap-1.5 sm:gap-2 shrink-0 transition hover:opacity-95">
             <img
               src="/images/logo.png"
               alt="Thanh Hoàng Sâm Logo"
-              className="h-9 w-9 sm:h-11 sm:w-11 rounded-full border border-[var(--gold)]/60 shadow-[0_0_10px_rgba(212,160,23,0.5)] object-contain shrink-0"
+              className="h-7 w-7 sm:h-8 sm:w-8 rounded-full border border-[var(--gold)]/60 shadow-[0_0_8px_rgba(212,160,23,0.45)] object-contain shrink-0"
             />
             <div className="flex flex-col shrink-0">
-              <span className="font-heading text-sm sm:text-lg xl:text-xl font-black tracking-wider text-[var(--gold)] uppercase leading-tight drop-shadow-sm whitespace-nowrap">
+              <span className="font-heading text-[13px] sm:text-[15px] xl:text-[17px] font-black tracking-wider text-[var(--gold)] uppercase leading-tight drop-shadow-sm whitespace-nowrap">
                 THANH HOÀNG <span className="text-white">SÂM</span>
               </span>
-              <span className="text-[9px] font-bold tracking-widest text-[var(--gold-light)] uppercase hidden xl:block whitespace-nowrap">
+              <span className="text-[8px] font-bold tracking-widest text-[var(--gold-light)] uppercase hidden xl:block whitespace-nowrap leading-none">
                 Tinh Hoa SÂM Báo Xứ Thanh
               </span>
             </div>
           </Link>
 
           {/* Menu Điều Hướng Desktop - Chữ nhỏ gọn, 1 dòng thẳng thớm */}
-          <nav className="hidden items-center gap-2 lg:gap-3 xl:gap-5 lg:flex shrink-0" aria-label="Chính">
+          <nav className="hidden items-center gap-2 lg:gap-3 xl:gap-4 lg:flex shrink-0" aria-label="Chính">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 prefetch={true}
                 aria-current={ready && isCurrent(path, item.href) ? "page" : undefined}
-                className={`whitespace-nowrap text-xs xl:text-[13px] font-bold transition hover:text-[var(--gold)] ${
+                className={`whitespace-nowrap text-[11.5px] xl:text-[12.5px] font-bold transition hover:text-[var(--gold)] ${
                   ready && isCurrent(path, item.href) ? "text-[var(--gold)]" : "text-white"
                 }`}
               >
@@ -80,15 +80,15 @@ export default function Header() {
           </nav>
 
           {/* Cụm nút thao tác bên phải */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Nút Mã QR & Số Lô - Ẩn trên mobile nhỏ để tránh chật chội */}
             <button
               type="button"
               onClick={() => setShowQR(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[var(--gold)]/60 bg-black/40 px-2.5 py-1.5 text-xs font-bold text-[var(--gold-light)] shadow backdrop-blur-md transition hover:bg-[var(--gold)] hover:text-[#3a0a10] whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-[var(--gold)]/60 bg-black/40 px-2 py-1 text-[11px] font-bold text-[var(--gold-light)] shadow backdrop-blur-md transition hover:bg-[var(--gold)] hover:text-[#3a0a10] whitespace-nowrap shrink-0 cursor-pointer"
               title="Tự tạo & tra cứu mã QR, xem mã sản phẩm và số lô"
             >
-              <QrCode size={15} className="text-[var(--gold)] shrink-0" />
+              <QrCode size={13} className="text-[var(--gold)] shrink-0" />
               <span className="whitespace-nowrap">Mã QR</span>
             </button>
 
@@ -98,19 +98,19 @@ export default function Header() {
                 {profile?.role === "admin" && (
                   <Link
                     href="/admin"
-                    className="inline-flex items-center gap-1 rounded-xl border border-amber-400 bg-amber-500/20 px-2 sm:px-2.5 py-1.5 text-xs font-bold text-amber-300 shadow transition hover:bg-amber-500 hover:text-black whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1 rounded-lg border border-amber-400 bg-amber-500/20 px-2 py-1 text-[11px] font-bold text-amber-300 shadow transition hover:bg-amber-500 hover:text-black whitespace-nowrap shrink-0"
                     title="Trang Quản trị Hệ thống"
                   >
-                    <ShieldCheck size={14} className="text-amber-400 shrink-0" />
+                    <ShieldCheck size={12} className="text-amber-400 shrink-0" />
                     <span className="whitespace-nowrap hidden sm:inline">Quản trị</span>
                   </Link>
                 )}
                 <Link
                   href="/tai-khoan"
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[var(--gold)]/60 bg-black/40 px-2.5 py-1.5 text-xs font-bold text-[var(--gold-light)] shadow transition hover:bg-[var(--gold)] hover:text-[#3a0a10] whitespace-nowrap shrink-0"
+                  className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-[var(--gold)]/60 bg-black/40 px-2 py-1 text-[11px] font-bold text-[var(--gold-light)] shadow transition hover:bg-[var(--gold)] hover:text-[#3a0a10] whitespace-nowrap shrink-0"
                   title="Tài khoản cá nhân"
                 >
-                  <UserIcon size={14} className="text-[var(--gold)] shrink-0" />
+                  <UserIcon size={12} className="text-[var(--gold)] shrink-0" />
                   <span className="whitespace-nowrap max-w-[80px] truncate hidden md:inline">
                     {profile?.full_name?.split(" ").pop() || "Tài khoản"}
                   </span>
@@ -119,20 +119,24 @@ export default function Header() {
             ) : (
               <Link
                 href="/dang-nhap"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[var(--gold)]/60 bg-black/40 px-2.5 py-1.5 text-xs font-bold text-[var(--gold-light)] shadow transition hover:bg-[var(--gold)] hover:text-[#3a0a10] whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-[var(--gold)]/60 bg-black/40 px-2 py-1 text-[11px] font-bold text-[var(--gold-light)] shadow transition hover:bg-[var(--gold)] hover:text-[#3a0a10] whitespace-nowrap shrink-0"
                 title="Đăng nhập tài khoản"
               >
-                <UserIcon size={14} className="text-[var(--gold)] shrink-0" />
+                <UserIcon size={12} className="text-[var(--gold)] shrink-0" />
                 <span className="whitespace-nowrap">Đăng nhập</span>
               </Link>
             )}
 
             {/* Nút Giỏ Hàng */}
-            <Link href="/gio-hang" prefetch={true} className="btn-gold relative !px-2.5 sm:!px-3 !py-1.5 text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5">
-              <ShoppingCart size={15} className="shrink-0" />
+            <Link
+              href="/gio-hang"
+              prefetch={true}
+              className="relative inline-flex items-center justify-center gap-1 rounded-lg bg-gradient-to-br from-[#f0c24b] to-[#c48a0a] px-2.5 py-1 text-[11px] font-bold text-[#4a0a0f] shadow transition hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(196,138,10,0.4)] whitespace-nowrap shrink-0"
+            >
+              <ShoppingCart size={13} className="shrink-0" />
               <span className="whitespace-nowrap hidden sm:inline">Giỏ hàng</span>
               {ready && count > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[11px] font-extrabold text-[var(--red)] shadow">
+                <span className="absolute -top-1.5 -right-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] font-extrabold text-[var(--red)] shadow">
                   {count}
                 </span>
               )}
@@ -141,12 +145,12 @@ export default function Header() {
             {/* Nút mở Menu Mobile */}
             <button
               type="button"
-              className="grid h-9 w-9 place-items-center rounded-xl text-white lg:hidden shrink-0 border border-white/20 bg-black/20"
+              className="grid h-8 w-8 place-items-center rounded-lg text-white lg:hidden shrink-0 border border-white/20 bg-black/20"
               aria-expanded={open}
               aria-label={open ? "Đóng menu" : "Mở menu"}
               onClick={() => setOpen((value) => !value)}
             >
-              {open ? <X size={20} /> : <Menu size={20} />}
+              {open ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
