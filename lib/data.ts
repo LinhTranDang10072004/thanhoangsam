@@ -1,5 +1,10 @@
 export type Variant = { label: string; price: number };
-export type ProductType = "Sâm tươi" | "Sâm khô" | "Cao sâm" | "Rượu sâm" | "Trà hoa sâm" | "Sâm ngâm mật ong";
+export type ProductType =
+  | "Củ sâm Báo"
+  | "Rượu sâm"
+  | "Trà hoa sâm"
+  | "Sâm ngâm mật ong"
+  | "Hộp quà biếu";
 
 export type Product = {
   slug: string;
@@ -18,105 +23,58 @@ export type Product = {
 export const audiences = ["Người cao tuổi", "Người tập thể thao", "Nam", "Nữ"] as const;
 export const needs = ["Tăng sức đề kháng", "Cải thiện giấc ngủ", "Bồi bổ cơ thể"] as const;
 export const productTypes: ProductType[] = [
-  "Sâm tươi",
-  "Sâm khô",
-  "Cao sâm",
+  "Củ sâm Báo",
   "Rượu sâm",
   "Trà hoa sâm",
   "Sâm ngâm mật ong",
+  "Hộp quà biếu",
 ];
 
 export const products: Product[] = [
   {
-    slug: "sam-bao-tuoi",
-    name: "Sâm Báo tươi (hoa vàng)",
-    type: "Sâm tươi",
-    audience: ["Người cao tuổi", "Nam", "Nữ"],
+    slug: "cu-sam-bao",
+    name: "Củ Sâm Báo",
+    type: "Củ sâm Báo",
+    audience: ["Người cao tuổi", "Nam", "Nữ", "Người tập thể thao"],
     needs: ["Tăng sức đề kháng", "Bồi bổ cơ thể"],
-    age: "2 năm tuổi",
-    image: "/images/1790868366520_2251207849705082306_2251207849705082306_12e9c0679cccb508ea80bd7c4771925b.jpg",
-    summary: "Củ sâm hoa vàng thu hoạch tháng 9–12, tươi nguyên vị hoặc thái lát sấy khô.",
+    age: "Sâm Báo Núi Báo",
+    image: "/images/cusambao.jpg",
+    summary: "Củ Sâm Báo tươi nguyên gốc trồng tại Núi Báo, Vĩnh Lộc, đóng hộp lụa sang trọng.",
     detail:
-      "Sâm mọc tự nhiên trên núi Báo nên người dân gọi là sâm Báo. Củ sâm hoa vàng thu hoạch tháng 9–12, giữ tươi nguyên vị hoặc thái lát sấy khô, thơm đặc trưng và giàu saponin quý. Phù hợp nhà có người lớn tuổi muốn bồi bổ bữa ăn hằng ngày.",
+      "Củ Sâm Báo tuyển chọn thu hoạch chính vụ từ vùng trồng Núi Báo (Vĩnh Lộc, Thanh Hóa), rễ đẹp, giàu dưỡng chất và saponin tự nhiên. Phù hợp chế biến món ăn bồi bổ hằng ngày, ngâm rượu, ngâm mật ong hoặc làm quà biếu sức khỏe.",
     usage:
-      "Rửa sạch, thái lát mỏng. Có thể nấu với gà hoặc hãm nước ấm. Không dùng thay thuốc. Người đang điều trị bệnh nên hỏi bác sĩ trước khi dùng thường xuyên.",
-    variants: [
-      { label: "500g", price: 450000 },
-      { label: "1kg", price: 850000 },
-      { label: "3kg", price: 2400000 },
-    ],
-  },
-  {
-    slug: "sam-bao-kho",
-    name: "Sâm Báo khô thái lát",
-    type: "Sâm khô",
-    audience: ["Người cao tuổi", "Nam", "Nữ"],
-    needs: ["Bồi bổ cơ thể", "Cải thiện giấc ngủ"],
-    age: "4 năm tuổi",
-    image: "/images/1790868371239_2251207849705082306_2251207849705082306_833bcb60ad4056b1853e8e6988ea227b.jpg",
-    summary: "Củ sâm hoa vàng thu hoạch tháng 9–12, thái lát sấy khô, dễ bảo quản và sắc nước dùng dần.",
-    detail:
-      "Lát sâm khô từ củ 4 năm tuổi thu hoạch tháng 9–12, sấy khô đóng túi kín. Phù hợp nhà xa muốn cất trữ vài tháng mà không phải dùng hết củ tươi ngay.",
-    usage:
-      "Lấy 3–5 lát hãm nước sôi để nguội bớt, uống trong ngày. Không sắc lại nhiều lần đến khi nhạt hẳn. Không dùng thay thuốc.",
-    variants: [
-      { label: "100g", price: 520000 },
-      { label: "250g", price: 1200000 },
-    ],
-  },
-  {
-    slug: "cao-sam-bao",
-    name: "Cao Sâm Báo",
-    type: "Cao sâm",
-    audience: ["Người cao tuổi", "Nữ"],
-    needs: ["Cải thiện giấc ngủ", "Bồi bổ cơ thể"],
-    age: "3 năm tuổi",
-    image: "/images/1790868367584_2251207849705082306_2251207849705082306_7dfa8c645fdaf56adc9af0c64b6e245b.jpg",
-    summary: "Cao cô đặc từ củ sâm Báo, tiện pha với nước ấm mỗi ngày.",
-    detail:
-      "Cao được nấu từ củ 3 năm tuổi, đóng hũ thủy tinh. Vị đậm, dễ chia liều hơn củ tươi, hợp người muốn dùng đều mà không phải chế biến lâu.",
-    usage:
-      "Pha khoảng một thìa cà phê với nước ấm. Phụ nữ mang thai, người đang dùng thuốc hoặc có bệnh nền nên hỏi bác sĩ trước. Không dùng thay thuốc.",
-    variants: [
-      { label: "Hũ 100g", price: 620000 },
-      { label: "Hũ 250g", price: 1450000 },
-    ],
+      "Rửa sạch, thái lát mỏng. Có thể hầm gà, hãm nước ấm, ngâm mật ong hoặc ngâm rượu. Không dùng thay thuốc.",
+    variants: [{ label: "1kg", price: 1300000 }],
   },
   {
     slug: "ruou-sam-bao",
     name: "Rượu Sâm Báo",
     type: "Rượu sâm",
     audience: ["Nam", "Người tập thể thao"],
-    needs: ["Tăng sức đề kháng"],
-    age: "3 năm tuổi",
-    image: "/images/1790868361308_2251207849705082306_2251207849705082306_d3293c3e738aa15a56b43cc93588b4ec.jpg",
-    summary: "Rượu ngâm củ sâm Báo, dành cho người trưởng thành.",
+    needs: ["Tăng sức đề kháng", "Bồi bổ cơ thể"],
+    age: "Ủ chuẩn truyền thống",
+    image: "/images/ruousambao.jpg",
+    summary: "Rượu ngâm củ Sâm Báo chính gốc cùng hộp quà đỏ sang trọng, dành cho người trưởng thành.",
     detail:
-      "Chai rượu ngâm từ củ sâm Báo 3 năm tuổi, niêm phong và gắn mã lô. Vị ấm, thường được dùng ít sau bữa tối.",
+      "Rượu được ngâm ủ từ củ Sâm Báo tuyển chọn vùng Vĩnh Lộc, đóng chai thủy tinh cao cấp kèm hộp cứng sang trọng và mã lô truy xuất nguồn gốc. Hương thơm dịu, vị êm ấm, phù hợp tiếp khách và biếu tặng.",
     usage:
-      "Chỉ dành cho người từ đủ 18 tuổi. Dùng một chén nhỏ sau bữa ăn. Không dùng khi lái xe, đang mang thai, cho con bú hoặc đang dùng thuốc có tương tác với rượu.",
-    variants: [
-      { label: "500ml", price: 380000 },
-      { label: "1 lít", price: 700000 },
-    ],
+      "Chỉ dành cho người từ đủ 18 tuổi. Dùng một chén nhỏ sau bữa ăn. Không dùng khi lái xe, đang mang thai hoặc cho con bú.",
+    variants: [{ label: "Chai tiêu chuẩn", price: 250000 }],
   },
   {
     slug: "tra-hoa-sam",
-    name: "Trà hoa Sâm Báo",
+    name: "Trà Hoa Sâm Báo",
     type: "Trà hoa sâm",
     audience: ["Người cao tuổi", "Nữ", "Nam"],
     needs: ["Cải thiện giấc ngủ", "Bồi bổ cơ thể", "Tăng sức đề kháng"],
-    age: "Thu hoạch chính vụ hoa",
-    image: "/images/1790868362572_2251207849705082306_2251207849705082306_85576a3603bc20c732216a21831ea08e.jpg",
-    summary: "Bông hoa sâm Báo vàng 5 cánh sấy thăng hoa giữ trọn hương thơm thanh khiết và dược chất quý.",
+    age: "Thu hoạch chính vụ",
+    image: "/images/trahaosambao.jpg",
+    summary: "Trà Hoa Sâm Báo hương thơm thanh khiết, vị ngọt dịu, dễ pha mỗi ngày.",
     detail:
-      "Hoa sâm Báo nở vào mùa thu trên sườn núi Báo, được thu hái thủ công vào sáng sớm khi còn đọng sương mai. Trà hoa sâm mang hương thơm dịu nhẹ, vị ngọt thanh mát, giúp thư thái tinh thần và dưỡng nhan tuyệt hảo.",
+      "Chế biến từ hoa Sâm Báo thu hái tại vùng trồng Vĩnh Lộc, giữ trọn hương thơm tự nhiên và dưỡng chất quý. Nước trà vàng trong, hậu ngọt thanh mát, hỗ trợ thư giãn và dễ ngủ.",
     usage:
-      "Lấy 3–5 bông hoa sâm cho vào tách hoặc ấm trà, rót nước sôi 85°C–90°C hãm trong 5–7 phút. Có thể thêm kỷ tử hoặc chút mật ong rừng để tăng vị thơm ngon.",
-    variants: [
-      { label: "Hộp 50g", price: 290000 },
-      { label: "Hộp 100g", price: 550000 },
-    ],
+      "Hãm trà với nước nóng 85°C–90°C trong 5–7 phút và thưởng thức khi còn ấm. Có thể thêm chút mật ong tùy khẩu vị.",
+    variants: [{ label: "Hộp tiêu chuẩn", price: 100000 }],
   },
   {
     slug: "sam-bao-mat-ong",
@@ -124,17 +82,29 @@ export const products: Product[] = [
     type: "Sâm ngâm mật ong",
     audience: ["Người cao tuổi", "Nữ", "Nam", "Người tập thể thao"],
     needs: ["Bồi bổ cơ thể", "Tăng sức đề kháng", "Cải thiện giấc ngủ"],
-    age: "3 năm tuổi",
-    image: "/images/1790868372636_2251207849705082306_2251207849705082306_056f7e2751b3cd096b51624cd760c1d3.jpg",
+    age: "Củ 3 năm tuổi",
+    image: "/images/sambaomatong.jpg",
     summary: "Lát củ sâm Báo (95%) ngâm cùng mật ong (5%), bồi bổ cho người suy nhược, kém ăn, mới ốm dậy.",
     detail:
       "Bồi bổ sức khỏe cho người sức khỏe yếu, người kém ăn, người mới ốm dậy, người suy nhược thần kinh, giúp tiêu hóa tốt, nâng cao thể lực, giúp giảm mệt mỏi; hỗ trợ điều trị táo bón; hỗ trợ chữa bệnh đau dạ dày.",
     usage:
       "Trẻ em từ 6 tuổi: sáng ăn 3–4 lát sâm. Người lớn: sáng ăn 4–6 lát sâm. Khi đã mở lọ nên cho vào ngăn mát tủ lạnh.",
-    variants: [
-      { label: "Hũ 280ml", price: 420000 },
-      { label: "Hũ 500ml", price: 750000 },
-    ],
+    variants: [{ label: "Hũ thủy tinh", price: 550000 }],
+  },
+  {
+    slug: "thanh-hoa-thinh-vuong",
+    name: "Thanh Hoa Thịnh Vượng",
+    type: "Hộp quà biếu",
+    audience: ["Người cao tuổi", "Nam", "Nữ", "Người tập thể thao"],
+    needs: ["Bồi bổ cơ thể", "Tăng sức đề kháng", "Cải thiện giấc ngủ"],
+    age: "Bộ quà cao cấp",
+    image: "/images/thanhhoathinhvuong.jpg",
+    summary: "Bộ quà biếu thượng hạng gồm Rượu Sâm Báo, Trà Hoa Sâm Báo và Sâm Báo Mật Ong.",
+    detail:
+      "Thanh Hoa Thịnh Vượng là bộ hộp quà biếu cao cấp của Thanh Hoàng Sâm, thiết kế hộp đỏ phủ nhũ vàng sang trọng, quy tụ trọn bộ đặc sản Sâm Báo: Rượu Sâm Báo, Trà Hoa Sâm Báo và Sâm Báo Mật Ong.",
+    usage:
+      "Mỗi sản phẩm bên trong sử dụng theo hướng dẫn riêng trên nhãn hộp. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.",
+    variants: [{ label: "Hộp quà đầy đủ", price: 1200000 }],
   },
 ];
 
@@ -189,43 +159,27 @@ export type Lot = {
 export const lots: Lot[] = [
   {
     code: "SB-2026-0915",
-    product: "Sâm Báo tươi (hoa vàng)",
+    product: "Củ Sâm Báo",
     place: "Núi Báo, xã Vĩnh Hùng, huyện Vĩnh Lộc, Thanh Hóa",
     harvest: "15/09/2026",
     packed: "16/09/2026",
-    note: "Lô củ tươi, gắn mã trên túi lưới. Dữ liệu minh họa để thử tra cứu.",
-  },
-  {
-    code: "SK-2026-0601",
-    product: "Sâm Báo khô thái lát",
-    place: "Xưởng sấy Vĩnh Lộc",
-    harvest: "01/06/2026",
-    packed: "08/06/2026",
-    note: "Lát khô đóng túi hút chân không. Dữ liệu minh họa để thử tra cứu.",
-  },
-  {
-    code: "CS-2026-0802",
-    product: "Cao Sâm Báo",
-    place: "Xưởng chế biến Vĩnh Lộc",
-    harvest: "02/08/2026",
-    packed: "20/08/2026",
-    note: "Hũ cao từ củ 3 năm tuổi. Dữ liệu minh họa để thử tra cứu.",
+    note: "Củ Sâm Báo tươi nguyên gốc đóng hộp lụa vàng, gắn mã lô truy xuất.",
   },
   {
     code: "RS-2026-0718",
     product: "Rượu Sâm Báo",
-    place: "Hầm ngâm Vĩnh Lộc",
+    place: "Hầm ngâm Vĩnh Lộc, Thanh Hóa",
     harvest: "18/07/2026",
     packed: "18/09/2026",
-    note: "Chai đã niêm phong. Dữ liệu minh họa để thử tra cứu.",
+    note: "Chai rượu ngâm củ Sâm Báo chính gốc đã niêm phong.",
   },
   {
     code: "TH-2026-1001",
-    product: "Trà hoa Sâm Báo",
+    product: "Trà Hoa Sâm Báo",
     place: "Vườn hoa Núi Báo, Vĩnh Lộc, Thanh Hóa",
     harvest: "20/09/2026",
     packed: "22/09/2026",
-    note: "Hoa sâm sấy thăng hoa nguyên bông. Dữ liệu minh họa để thử tra cứu.",
+    note: "Trà Hoa Sâm Báo đóng hộp đỏ tiêu chuẩn, giữ trọn hương thơm tự nhiên.",
   },
   {
     code: "MO-2026-1002",
@@ -235,6 +189,14 @@ export const lots: Lot[] = [
     packed: "25/09/2026",
     note: "Lát củ sâm Báo (95%) ngâm mật ong (5%). ATTP số 162/2022/ATTP-CNĐK.",
   },
+  {
+    code: "TV-2026-1201",
+    product: "Thanh Hoa Thịnh Vượng",
+    place: "Xưởng đóng gói Thanh Hoàng Sâm, Vĩnh Lộc, Thanh Hóa",
+    harvest: "15/09/2026",
+    packed: "28/09/2026",
+    note: "Bộ hộp quà biếu gồm Rượu Sâm Báo, Trà Hoa Sâm Báo và Sâm Báo Mật Ong.",
+  },
 ];
 
 export function findLot(code: string) {
@@ -243,7 +205,16 @@ export function findLot(code: string) {
 }
 
 export function getProduct(slug: string) {
-  return products.find((product) => product.slug === slug);
+  const normalizedSlug = slug === "sam-bao-tuoi" ? "cu-sam-bao" : slug;
+  return products.find((product) => product.slug === normalizedSlug);
+}
+
+export function isLegacyCatalog(items: Product[]) {
+  return (
+    items.length === 0 ||
+    items.some((p) => typeof p.image === "string" && p.image.includes("/images/1790")) ||
+    !items.some((p) => p.slug === "thanh-hoa-thinh-vuong")
+  );
 }
 
 export function minPrice(product: Product) {

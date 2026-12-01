@@ -41,25 +41,24 @@ export function advise(raw: string): Advice {
     if (!slugs.includes(slug)) slugs.push(slug);
   };
 
-  if (/ngu|mat ngu|kho ngu|giac ngu/.test(query)) add("cao-sam-bao");
+  if (/ngu|mat ngu|kho ngu|giac ngu|tra/.test(query)) add("tra-hoa-sam");
   if (/de khang|mien dich|om vat|suc khoe/.test(query)) {
-    add("sam-bao-tuoi");
-    add("ruou-sam-bao");
+    add("cu-sam-bao");
+    add("sam-bao-mat-ong");
   }
   if (/the thao|gym|van dong|tap luyen/.test(query)) add("ruou-sam-bao");
-  if (/cao tuoi|bo me|(^| )ong( |$)|(^| )ba( |$)|boi bo|met moi|phuc hoi/.test(query)) {
-    add("sam-bao-tuoi");
-    add("cao-sam-bao");
-    add("sam-bao-kho");
+  if (/cao tuoi|bo me|(^| )ong( |$)|(^| )ba( |$)|boi bo|met moi|phuc hoi|mat ong/.test(query)) {
+    add("sam-bao-mat-ong");
+    add("cu-sam-bao");
+    add("tra-hoa-sam");
   }
   if (/ruou/.test(query) || /(^| )nam( |$)/.test(query)) add("ruou-sam-bao");
   if (/(^| )nu( |$)|phu nu/.test(query)) {
-    add("cao-sam-bao");
-    add("sam-bao-tuoi");
+    add("tra-hoa-sam");
+    add("sam-bao-mat-ong");
   }
-  if (/sam kho|thai lat|say kho/.test(query)) add("sam-bao-kho");
-  if (/sam tuoi|hoa vang|cu tuoi/.test(query)) add("sam-bao-tuoi");
-  if (/cao sam|hu cao/.test(query)) add("cao-sam-bao");
+  if (/cu sam|sam tuoi|hoa vang|cu tuoi/.test(query)) add("cu-sam-bao");
+  if (/qua|bieu|tang|tet|hop qua|thinh vuong/.test(query)) add("thanh-hoa-thinh-vuong");
 
   if (/nguon goc|chung nhan|qr|lo hang|truy xuat/.test(query)) {
     return {

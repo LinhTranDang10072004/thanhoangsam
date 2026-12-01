@@ -34,104 +34,64 @@ const usageGuides: Record<
   string,
   Array<{ step: string; title: string; desc: string; image: string }>
 > = {
-  "sam-bao-tuoi": [
+  "cu-sam-bao": [
     {
       step: "01",
       title: "Rửa sạch & Sơ chế",
-      desc: "Dùng bàn chải lông mềm rửa nhẹ nhàng dưới vòi nước chảy để làm sạch lớp đất phù sa Núi Báo. Để ráo nước trên rổ tre.",
-      image: "/images/1790691441898_2251207849705082306_2251207849705082306_7a2293e702ff67d82a4a3b2886011494.jpg",
+      desc: "Dùng bàn chải lông mềm rửa nhẹ nhàng dưới vòi nước chảy để làm sạch lớp đất phù sa Núi Báo. Để ráo nước trước khi chế biến.",
+      image: "/images/cusambao2.jpg",
     },
     {
       step: "02",
       title: "Thái lát hoặc Hầm canh",
-      desc: "Thái lát mỏng 1-2mm hãm nước sôi 85°C làm trà sâm, hoặc hầm trọn củ với gà ác, chim câu, nấm hương trong 45 - 60 phút.",
-      image: "/images/1790691441922_2251207849705082306_2251207849705082306_49add4d443a5310c1f040d1325d4d802.jpg",
+      desc: "Thái lát mỏng 1–2mm hãm nước sôi 85°C làm trà sâm, hoặc hầm trọn củ với gà ác, chim câu, nấm hương trong 45–60 phút.",
+      image: "/images/cusambao3.jpg",
     },
     {
       step: "03",
       title: "Thưởng thức & Ngâm mật ong",
-      desc: "Dùng bát canh sâm ấm nóng bồi bổ cơ thể. Phần củ tươi còn lại có thể ngâm ngập mật ong rừng trong hũ thủy tinh dùng quanh năm.",
-      image: "/images/1790691441975_2251207849705082306_2251207849705082306_97f1219099e9b56dc9c0c7e8d40bec80.jpg",
-    },
-  ],
-  "sam-bao-kho": [
-    {
-      step: "01",
-      title: "Định lượng lát sâm",
-      desc: "Lấy từ 3 đến 5 lát sâm sấy thăng hoa cho vào ấm trà hoặc bình giữ nhiệt cá nhân dung tích 300ml - 500ml.",
-      image: "/images/1790691442022_2251207849705082306_2251207849705082306_6ad8864197f32490ffac32f52b5b6ebd.jpg",
-    },
-    {
-      step: "02",
-      title: "Hãm nước sôi 90°C",
-      desc: "Rót nước sôi tráng nhanh 5 giây, sau đó rót nước sôi 90°C - 95°C hãm 10 - 15 phút để hoạt chất saponin hòa tan trọn vẹn.",
-      image: "/images/1790691442045_2251207849705082306_2251207849705082306_8df163c6132ac12d701e8c1d5c6145fa.jpg",
-    },
-    {
-      step: "03",
-      title: "Uống trà & Nhai lát sâm",
-      desc: "Rót uống từng ngụm ấm thanh ngọt tự nhiên trong ngày. Sau khi nước nhạt, nhai nuốt cả bã lát sâm để hấp thu 100% dưỡng chất.",
-      image: "/images/1790691442069_2251207849705082306_2251207849705082306_38971826cc8331ac9d7612bd266f8633.jpg",
-    },
-  ],
-  "cao-sam-bao": [
-    {
-      step: "01",
-      title: "Lấy lượng cao chuẩn",
-      desc: "Mở nắp niêm phong, dùng muỗng gỗ hoặc muỗng sứ sạch múc khoảng 1 thìa cà phê nhỏ (tương đương 3 - 5g cao cô đặc).",
-      image: "/images/1790691442119_2251207849705082306_2251207849705082306_aedb7d95c80a1affc750e1ba7ce42898.jpg",
-    },
-    {
-      step: "02",
-      title: "Hòa tan với nước ấm",
-      desc: "Khuấy đều cao trong 150ml - 200ml nước ấm 50°C - 60°C cho đến khi tan mịn hoàn toàn. Có thể thêm chút mật ong tùy sở thích.",
-      image: "/images/1790691442144_2251207849705082306_2251207849705082306_7c4ce215dbe2225f393b15647133cb84.jpg",
-    },
-    {
-      step: "03",
-      title: "Thời điểm dùng tốt nhất",
-      desc: "Uống vào buổi sáng sau ăn 30 phút hoặc đầu giờ chiều để nạp năng lượng tỉnh táo và tăng cường đề kháng suốt ngày dài.",
-      image: "/images/1790691442168_2251207849705082306_2251207849705082306_051a85d7dfd861e704025cb3efdbb529.jpg",
+      desc: "Dùng canh sâm ấm nóng bồi bổ cơ thể. Phần củ tươi còn lại có thể ngâm rượu hoặc ngâm mật ong dùng quanh năm.",
+      image: "/images/cusambao.jpg",
     },
   ],
   "ruou-sam-bao": [
     {
       step: "01",
       title: "Bảo quản & Lắc nhẹ",
-      desc: "Đặt bình rượu nơi thoáng mát tránh ánh nắng gắt. Trước khi rót có thể lắc nhẹ để tinh chất sâm hòa đều cùng rượu nếp ngâm truyền thống.",
-      image: "/images/1790691442264_2251207849705082306_2251207849705082306_51677dc509da9a7f2ae3b3b674ae2c8a.jpg",
+      desc: "Đặt chai rượu nơi thoáng mát tránh ánh nắng gắt. Trước khi rót lắc nhẹ để tinh chất Sâm Báo hòa quyện đều.",
+      image: "/images/ruousambao.jpg",
     },
     {
       step: "02",
       title: "Liều lượng chén nhỏ",
-      desc: "Rót 1 chén hạt mít nhỏ khoảng 20ml - 30ml dùng trong hoặc sau bữa ăn tối. Vị cay êm dịu, hậu ngọt đậm đà nơi cổ họng.",
-      image: "/images/1790691442289_2251207849705082306_2251207849705082306_ea1efa9505c05626aeb4942b73d4488a.jpg",
+      desc: "Rót 1 chén nhỏ khoảng 20ml–30ml dùng trong hoặc sau bữa ăn tối. Vị êm dịu, hậu ngọt thơm nhẹ hương sâm.",
+      image: "/images/cusambao.jpg",
     },
     {
       step: "03",
       title: "Lưu ý an toàn",
-      desc: "Sản phẩm chỉ dành cho người từ đủ 18 tuổi. Tuyệt đối không dùng khi điều khiển phương tiện giao thông, đang mang thai hoặc cho con bú.",
-      image: "/images/1790691442314_2251207849705082306_2251207849705082306_9703c4794efb0550246cbeaf4930d7c6.jpg",
+      desc: "Sản phẩm chỉ dành cho người từ đủ 18 tuổi. Tuyệt đối không dùng khi điều khiển phương tiện giao thông hoặc đang mang thai.",
+      image: "/images/thanhhoathinhvuong.jpg",
     },
   ],
   "tra-hoa-sam": [
     {
       step: "01",
-      title: "Định lượng hoa sâm",
-      desc: "Lấy từ 3–5 bông hoa sâm sấy thăng hoa cho vào ấm thủy tinh hoặc tách trà dung tích 250ml–350ml.",
-      image: "/images/1790691442095_2251207849705082306_2251207849705082306_6d97ca5064721c8d9a1349080f124d78.jpg",
+      title: "Chuẩn bị Trà Hoa Sâm Báo",
+      desc: "Lấy lượng trà hoa Sâm Báo vừa đủ cho vào ấm thủy tinh hoặc tách trà dung tích 250ml–350ml.",
+      image: "/images/trahaosambao.jpg",
     },
     {
       step: "02",
       title: "Hãm nước sôi 85°C–90°C",
-      desc: "Rót nước sôi tráng nhẹ 3 giây, sau đó rót nước sôi 85°C–90°C hãm trong 5–7 phút cho hoa hé nở tỏa hương.",
-      image: "/images/1790691442045_2251207849705082306_2251207849705082306_8df163c6132ac12d701e8c1d5c6145fa.jpg",
+      desc: "Rót nước sôi 85°C–90°C hãm trong 5–7 phút để hoa và dược chất tỏa hương thanh khiết.",
+      image: "/images/cusambao2.jpg",
     },
     {
       step: "03",
-      title: "Thưởng thức & Nhai hoa",
-      desc: "Thưởng trà từng ngụm ấm thanh ngọt dịu mát. Sau khi uống hết nước có thể nhai luôn bông hoa sâm bùi ngọt thơm mát.",
-      image: "/images/1790691442405_2251207849705082306_2251207849705082306_4a2e0e50c98be7e9d8e6e1b93d0f43ea.jpg",
+      title: "Thưởng thức mỗi ngày",
+      desc: "Uống trà khi còn ấm để thư thái tinh thần, hỗ trợ giấc ngủ sâu và tăng cường đề kháng.",
+      image: "/images/trahaosambao.jpg",
     },
   ],
   "sam-bao-mat-ong": [
@@ -139,19 +99,39 @@ const usageGuides: Record<
       step: "01",
       title: "Lấy lát sâm bằng thìa sạch",
       desc: "Dùng thìa sạch, khô lấy lát sâm ra khỏi lọ. Đậy kín nắp ngay sau khi lấy để giữ trọn hương vị.",
-      image: "/images/1790691442119_2251207849705082306_2251207849705082306_aedb7d95c80a1affc750e1ba7ce42898.jpg",
+      image: "/images/sambaomatong.jpg",
     },
     {
       step: "02",
       title: "Ăn vào buổi sáng",
       desc: "Trẻ em từ 6 tuổi: sáng ăn 3–4 lát sâm. Người lớn: sáng ăn 4–6 lát sâm. Không dùng cho trẻ dưới 6 tuổi và phụ nữ mang thai.",
-      image: "/images/1790691442144_2251207849705082306_2251207849705082306_7c4ce215dbe2225f393b15647133cb84.jpg",
+      image: "/images/cusambao3.jpg",
     },
     {
       step: "03",
       title: "Bảo quản ngăn mát",
       desc: "Bảo quản nơi khô ráo, thoáng mát, tránh ánh sáng trực tiếp. Khi đã mở lọ nên cho vào ngăn mát tủ lạnh.",
-      image: "/images/1790691442168_2251207849705082306_2251207849705082306_051a85d7dfd861e704025cb3efdbb529.jpg",
+      image: "/images/sambaomatong.jpg",
+    },
+  ],
+  "thanh-hoa-thinh-vuong": [
+    {
+      step: "01",
+      title: "Mở hộp quà Thanh Hoa Thịnh Vượng",
+      desc: "Bộ quà gồm đủ 3 sản phẩm tinh hoa: Rượu Sâm Báo, Trà Hoa Sâm Báo và Sâm Báo Mật Ong nguyên hộp.",
+      image: "/images/thanhhoathinhvuong.jpg",
+    },
+    {
+      step: "02",
+      title: "Sử dụng trọn bộ đúng nhịp",
+      desc: "Buổi sáng dùng Sâm Báo Mật Ong, ban ngày thưởng Trà Hoa Sâm Báo và dùng chén nhỏ Rượu Sâm Báo sau bữa tối.",
+      image: "/images/thanhhoathinhvuong2.jpg",
+    },
+    {
+      step: "03",
+      title: "Quà biếu sức khỏe sang trọng",
+      desc: "Hộp đỏ nhũ vàng Thanh Hoàng Sâm thích hợp biếu tặng đối tác, người thân và các dịp lễ Tết quan trọng.",
+      image: "/images/thanhhoathinhvuong.jpg",
     },
   ],
 };
@@ -180,13 +160,13 @@ export default function ProductDetail({ product }: { product: Product }) {
       step: "02",
       title: "Chế biến & Sử dụng",
       desc: product.usage || "Sử dụng đúng liều lượng khuyến nghị hàng ngày.",
-      image: "/images/1790691441922_2251207849705082306_2251207849705082306_49add4d443a5310c1f040d1325d4d802.jpg",
+      image: "/images/cusambao2.jpg",
     },
     {
       step: "03",
       title: "Bảo quản đúng cách",
       desc: "Đậy kín nắp sau khi dùng, để nơi khô ráo, tránh ánh nắng trực tiếp.",
-      image: "/images/1790691441975_2251207849705082306_2251207849705082306_97f1219099e9b56dc9c0c7e8d40bec80.jpg",
+      image: "/images/thanhhoathinhvuong2.jpg",
     },
   ];
 

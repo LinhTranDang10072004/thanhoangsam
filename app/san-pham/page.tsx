@@ -4,7 +4,7 @@ import ProductFilter from "@/components/ProductFilter";
 
 export const metadata: Metadata = {
   title: "Sản phẩm",
-  description: "Sâm Báo tươi, sâm khô, cao sâm và rượu sâm Vĩnh Lộc.",
+  description: "Củ Sâm Báo, Rượu Sâm Báo, Trà Hoa Sâm Báo, Sâm Báo Mật Ong và hộp quà Thanh Hoa Thịnh Vượng.",
 };
 
 export default function ProductsPage() {

@@ -24,7 +24,7 @@ export default function Hero() {
     <section ref={ref} className="relative flex min-h-[92vh] items-center overflow-hidden bg-luxury text-white">
       {/* Ảnh nền thực tế không có người theo yêu cầu */}
       <img
-        src="/images/1790833861531_2251207849705082306_2251207849705082306_bf7aa62b213724f3505242d1ba0b0906.jpg"
+        src="/images/cusambao2.jpg"
         alt="Vườn Sâm Báo Núi Báo"
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
@@ -120,14 +120,14 @@ export default function Hero() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
                 </span>
-                <span>Ảnh thật củ SÂM Núi Báo</span>
+                <span>Thanh Hoa Thịnh Vượng • Chính Gốc</span>
               </div>
 
-              {/* Ảnh sản phẩm thực tế hộp trà sâm */}
+              {/* Ảnh sản phẩm thực tế Thanh Hoa Thịnh Vượng */}
               <div className="relative flex h-full w-full items-center justify-center pt-8 overflow-hidden rounded-2xl bg-black/50">
                 <img
-                  src="/images/1790868362572_2251207849705082306_2251207849705082306_85576a3603bc20c732216a21831ea08e.jpg"
-                  alt="Sâm Báo Núi Báo Chính Gốc"
+                  src="/images/thanhhoathinhvuong2.jpg"
+                  alt="Thanh Hoa Thịnh Vượng - Thanh Hoàng Sâm"
                   className="h-full w-full object-cover rounded-2xl filter drop-shadow-[0_15px_30px_rgba(212,160,23,0.5)] transition-transform duration-500 group-hover:scale-105"
                 />
               </div>

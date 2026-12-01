@@ -92,20 +92,20 @@ export default function GallerySection() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 {
-                  src: "/images/1790691442519_2251207849705082306_2251207849705082306_c8b2ef834d8248f207cc3a7fa602d4e0.jpg",
-                  title: "Ruộng sâm Báo hoa đỏ bạt ngàn",
+                  src: "/images/cusambao2.jpg",
+                  title: "Củ Sâm Báo tươi trên vùng trồng Núi Báo",
                 },
                 {
-                  src: "/images/1790691442475_2251207849705082306_2251207849705082306_d0c93351f0da44823a044e5dd4b832cc.jpg",
-                  title: "Cây sâm Báo trĩu hoa đỏ tươi tốt",
+                  src: "/images/cusambao3.jpg",
+                  title: "Tuyển chọn củ Sâm Báo chuẩn vị Vĩnh Lộc",
                 },
                 {
-                  src: "/images/1790691442541_2251207849705082306_2251207849705082306_4efa4f4e1b0599f7f008961d8e3860c2.jpg",
-                  title: "Hoa sâm Báo 5 cánh đỏ thắm",
+                  src: "/images/thanhhoathinhvuong.jpg",
+                  title: "Hộp quà Thanh Hoa Thịnh Vượng cao cấp",
                 },
                 {
-                  src: "/images/1790691442497_2251207849705082306_2251207849705082306_e0efb880901fc240b5255342093c14c7.jpg",
-                  title: "Luống sâm xanh ngút ngàn Núi Báo",
+                  src: "/images/sambaomatong.jpg",
+                  title: "Sâm Báo Mật Ong chuẩn chứng nhận ATTP",
                 },
               ].map((p, idx) => (
                 <Link

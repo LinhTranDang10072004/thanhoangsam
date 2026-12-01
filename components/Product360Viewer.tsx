@@ -26,20 +26,20 @@ interface Hotspot {
 }
 
 const productHotspots: Record<string, Hotspot[]> = {
-  "sam-bao-tuoi": [
+  "cu-sam-bao": [
     {
       id: "flower",
-      title: "Hoa vàng 5 cánh núi Báo",
-      desc: "Đặc điểm nhận diện duy nhất của sâm Báo mọc tự nhiên trên núi Báo, xã Vĩnh Hùng.",
+      title: "Tuyển chọn tại Núi Báo",
+      desc: "Củ Sâm Báo trồng tại vùng đất Núi Báo, xã Vĩnh Hùng, huyện Vĩnh Lộc, Thanh Hóa.",
       angle: 0,
       x: 52,
-      y: 16,
+      y: 22,
       z: 35,
     },
     {
       id: "body",
-      title: "Thân củ già 2 năm tuổi",
-      desc: "Thớ sâm chắc, màu vàng ngà tự nhiên, chứa hàm lượng saponin và dưỡng chất cao nhất.",
+      title: "Thân củ chắc mẩy, giàu Saponin",
+      desc: "Thớ sâm vàng ngà tự nhiên, mùi thơm đặc trưng, hàm lượng dưỡng chất cao.",
       angle: 45,
       x: 50,
       y: 48,
@@ -47,68 +47,39 @@ const productHotspots: Record<string, Hotspot[]> = {
     },
     {
       id: "roots",
-      title: "Gốc & Rễ chùm tự nhiên",
-      desc: "Hệ rễ con tỏa rộng tự nhiên thu hái thủ công, giữ trọn vẹn cả rễ cái và rễ phụ không cắt tỉa.",
+      title: "Hộp lụa bảo quản tươi",
+      desc: "Đóng hộp lụa vàng sang trọng giữ trọn rễ và độ tươi của củ sâm thu hoạch chính vụ.",
       angle: 180,
       x: 48,
-      y: 82,
+      y: 78,
       z: 30,
     },
   ],
-  "sam-bao-kho": [
+  "thanh-hoa-thinh-vuong": [
     {
-      id: "slice",
-      title: "Lát sâm sấy thăng hoa",
-      desc: "Giữ 98% hoạt chất quý, màu vàng óng ánh hổ phách và hương thơm thảo mộc dịu nhẹ.",
-      angle: 25,
-      x: 50,
-      y: 35,
-      z: 30,
-    },
-    {
-      id: "rings",
-      title: "Vân sâm 4 năm tuổi",
-      desc: "Vân vòng đồng tâm rõ nét chứng minh độ tuổi củ sâm thu hái đúng chuẩn.",
-      angle: 120,
-      x: 45,
-      y: 55,
-      z: 25,
-    },
-    {
-      id: "pack",
-      title: "Túi hút chân không 2 lớp",
-      desc: "Chống ẩm mốc tuyệt đối, có tem niêm phong và mã QR truy xuất từng mẻ sấy.",
-      angle: 240,
-      x: 52,
-      y: 75,
-      z: 20,
-    },
-  ],
-  "cao-sam-bao": [
-    {
-      id: "cap",
-      title: "Nắp kim loại mạ vàng dập nổi",
-      desc: "Niêm phong màng nhôm vô trùng kín khí, ngăn oxy hóa và giữ trọn hương vị cao.",
+      id: "tv-box",
+      title: "Hộp quà Thanh Hoàng Sâm",
+      desc: "Thiết kế hộp đỏ nhũ vàng sang trọng, mang dấu ấn tinh hoa Sâm Báo Xứ Thanh.",
       angle: 0,
       x: 50,
-      y: 22,
+      y: 25,
       z: 35,
     },
     {
-      id: "extract",
-      title: "Chất cao sâm cô đặc",
-      desc: "Nấu cô chân không 72 giờ từ củ sâm tươi 3 năm tuổi, độ sánh dẻo tự nhiên.",
-      angle: 135,
+      id: "tv-combo",
+      title: "Trọn bộ 3 cực phẩm Sâm Báo",
+      desc: "Kết hợp Rượu Sâm Báo, Trà Hoa Sâm Báo và Sâm Báo Mật Ong chuẩn vị truyền thống.",
+      angle: 110,
       x: 50,
       y: 52,
       z: 30,
     },
     {
-      id: "lot",
-      title: "Tem truy xuất mã số mẻ nấu",
-      desc: "Quét QR để kiểm tra ngày cô cao, kiểm định an toàn vệ sinh thực phẩm.",
-      angle: 220,
-      x: 52,
+      id: "tv-gift",
+      title: "Quà biếu sức khỏe thượng hạng",
+      desc: "Thích hợp biếu tặng người thân, đối tác, khách quý và dịp lễ Tết.",
+      angle: 230,
+      x: 50,
       y: 78,
       z: 25,
     },
@@ -587,10 +558,9 @@ export default function Product360Viewer({ product }: { product: Product }) {
 
 // Render củ sâm nguyên gốc rễ hoa vàng đứng tự do trong không gian 3D
 function renderYamahaVisual(product: Product) {
-  const isSamTuoi = product.slug === "sam-bao-tuoi";
-  const imgSrc = isSamTuoi
-    ? "/images/1790691441922_2251207849705082306_2251207849705082306_49add4d443a5310c1f040d1325d4d802.jpg"
-    : product.image || "/images/1790691441898_2251207849705082306_2251207849705082306_7a2293e702ff67d82a4a3b2886011494.jpg";
+  const isSamTuoi = product.slug === "cu-sam-bao" || product.slug === "sam-bao-tuoi";
+  const imgSrc =
+    product.image || (isSamTuoi ? "/images/cusambao2.jpg" : "/images/cusambao.jpg");
 
   return (
     <div className="relative flex flex-col items-center justify-center">

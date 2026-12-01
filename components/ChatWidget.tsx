@@ -14,10 +14,10 @@ const greeting: Msg = {
 };
 
 const quickQuestions = [
+  "Củ Sâm Báo giá bao nhiêu 1kg?",
+  "Hộp quà Thanh Hoa Thịnh Vượng gồm những gì?",
   "Người cao tuổi nên dùng loại sâm nào?",
-  "Cách dùng cao sâm Báo hiệu quả?",
-  "Cách nhận biết sâm Báo hoa vàng chính gốc?",
-  "Bảo quản sâm tươi được bao lâu?",
+  "Cách dùng Sâm Báo Mật Ong chuẩn nhất?",
 ];
 
 export default function ChatWidget() {

@@ -22,7 +22,7 @@ export default function Home() {
             <h2 className="section-title">Sản phẩm đang có</h2>
             <div className="gold-line" />
           </Reveal>
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <Reveal key={product.slug}>
                 <ProductCard p={product} />

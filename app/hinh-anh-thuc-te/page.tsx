@@ -8,125 +8,83 @@ interface GalleryItem {
   id: number;
   src: string;
   title: string;
-  category: "cay-sam" | "cu-sam" | "san-pham";
+  category: "cu-sam" | "san-pham";
   desc: string;
   tag: string;
 }
 
 const galleryItems: GalleryItem[] = [
-  // Cây sâm & Vườn hoa sâm Báo (Ưu tiên hàng đầu theo yêu cầu)
+  // Củ Sâm Báo & Vườn trồng thực tế
   {
     id: 1,
-    src: "/images/1790691442519_2251207849705082306_2251207849705082306_c8b2ef834d8248f207cc3a7fa602d4e0.jpg",
-    title: "Cánh đồng SÂM Báo hoa đỏ rực rỡ",
-    category: "cay-sam",
-    desc: "Vườn sâm Báo bạt ngàn tại xã Vĩnh Hùng, Vĩnh Lộc, Thanh Hóa vào mùa nở rộ sắc hoa đỏ thắm.",
-    tag: "Vườn Cây Sâm",
+    src: "/images/cusambao2.jpg",
+    title: "Củ Sâm Báo tươi chính vụ tại vườn Núi Báo",
+    category: "cu-sam",
+    desc: "Củ Sâm Báo trồng tự nhiên tại vùng đất Núi Báo, Vĩnh Lộc, Thanh Hóa — rễ đẹp, thân chắc mẩy.",
+    tag: "Vườn Sâm Báo",
   },
   {
     id: 2,
-    src: "/images/1790691442475_2251207849705082306_2251207849705082306_d0c93351f0da44823a044e5dd4b832cc.jpg",
-    title: "Cây SÂM Báo sinh trưởng tự nhiên",
-    category: "cay-sam",
-    desc: "Từng luống cây sâm Báo trĩu hoa, nuôi dưỡng bởi thổ nhưỡng đá vôi màu mỡ dưới chân Núi Báo.",
-    tag: "Cây Sâm Thực Tế",
+    src: "/images/cusambao3.jpg",
+    title: "Thu hoạch & tuyển chọn Củ Sâm Báo",
+    category: "cu-sam",
+    desc: "Từng củ Sâm Báo được thu hái cẩn thận và phân loại kỹ trước khi đóng hộp giao tận tay khách hàng.",
+    tag: "Thu Hoạch Sâm",
   },
   {
     id: 3,
-    src: "/images/1790691442541_2251207849705082306_2251207849705082306_4efa4f4e1b0599f7f008961d8e3860c2.jpg",
-    title: "Cận cảnh hoa SÂM Báo 5 cánh",
-    category: "cay-sam",
-    desc: "Hoa sâm Báo có sắc đỏ hồng đặc trưng, chứa nhiều hoạt chất quý dùng bào chế trà hoa sâm.",
-    tag: "Hoa Sâm Báo",
+    src: "/images/cusambao.jpg",
+    title: "Hộp Củ Sâm Báo tươi lót lụa vàng",
+    category: "cu-sam",
+    desc: "Củ Sâm Báo tuyển chọn nguyên rễ đóng hộp sang trọng, phù hợp chế biến bồi bổ hoặc làm quà biếu.",
+    tag: "Củ Sâm Báo",
   },
+
+  // Thành phẩm & Hộp quà biếu
   {
     id: 4,
-    src: "/images/1790691442497_2251207849705082306_2251207849705082306_e0efb880901fc240b5255342093c14c7.jpg",
-    title: "Luống SÂM Báo tươi tốt ngút ngàn",
-    category: "cay-sam",
-    desc: "Mô hình trồng chuẩn hữu cơ VietGAP, hoàn toàn không phân hoá học hay thuốc bảo vệ thực vật.",
-    tag: "Vùng Trồng Chuẩn",
+    src: "/images/thanhhoathinhvuong.jpg",
+    title: "Bộ quà biếu Thanh Hoa Thịnh Vượng",
+    category: "san-pham",
+    desc: "Hộp quà đỏ nhũ vàng cao cấp gồm trọn bộ Rượu Sâm Báo, Trà Hoa Sâm Báo và Sâm Báo Mật Ong.",
+    tag: "Thanh Hoa Thịnh Vượng",
   },
   {
     id: 5,
-    src: "/images/1790691442451_2251207849705082306_2251207849705082306_6dc55787a5d3206680eeb9ee4fcfc941.jpg",
-    title: "Cây SÂM Báo trước kỳ thu hoạch",
-    category: "cay-sam",
-    desc: "Sâm đạt độ tuổi từ 1 đến 2 năm tích lũy trọn vẹn hàm lượng Saponin cao nhất trong củ.",
-    tag: "Dược Liệu Quý",
+    src: "/images/thanhhoathinhvuong2.jpg",
+    title: "Chi tiết hộp quà Thanh Hoa Thịnh Vượng",
+    category: "san-pham",
+    desc: "Thiết kế hộp đứng sang trọng, trưng bày gọn gàng bộ 3 cực phẩm Sâm Báo Xứ Thanh.",
+    tag: "Hộp Quà Cao Cấp",
   },
-
-  // Củ sâm thực tế
   {
     id: 6,
-    src: "/images/1790868366520_2251207849705082306_2251207849705082306_12e9c0679cccb508ea80bd7c4771925b.jpg",
-    title: "Củ SÂM Báo tươi nguyên củ vừa đào",
-    category: "cu-sam",
-    desc: "Củ sâm nhiều rễ tơ, thịt chắc, ruột trắng sữa chứa hàm lượng chất nhầy quý và dồi dào dinh dưỡng.",
-    tag: "Sâm Tươi Nguyên Củ",
+    src: "/images/ruousambao.jpg",
+    title: "Rượu Sâm Báo đóng chai & hộp đỏ",
+    category: "san-pham",
+    desc: "Chai thủy tinh Rượu Sâm Báo ủ chuẩn vị truyền thống cùng hộp quà sang trọng.",
+    tag: "Rượu Sâm Báo",
   },
   {
     id: 7,
-    src: "/images/1790868371239_2251207849705082306_2251207849705082306_833bcb60ad4056b1853e8e6988ea227b.jpg",
-    title: "SÂM Báo thái lát phơi sấy khô",
-    category: "cu-sam",
-    desc: "Quy trình làm sạch, thái lát và sấy lạnh giữ trọn vẹn 100% hoạt chất saponin tự nhiên.",
-    tag: "Sâm Khô Thái Lát",
-  },
-
-  // Showroom & Thành phẩm
-  {
-    id: 8,
-    src: "/images/1790691442264_2251207849705082306_2251207849705082306_51677dc509da9a7f2ae3b3b674ae2c8a.jpg",
-    title: "Bình Rượu SÂM Báo Trụ Tháp Đại Vương",
+    src: "/images/trahaosambao.jpg",
+    title: "Trà Hoa Sâm Báo nguyên hộp",
     category: "san-pham",
-    desc: "Bình rượu sâm dáng trụ tháp ngâm những củ sâm tuyển chọn, tỏa sắc hổ phách rực rỡ.",
-    tag: "Rượu Sâm Nghệ Thuật",
-  },
-  {
-    id: 9,
-    src: "/images/1790691442289_2251207849705082306_2251207849705082306_ea1efa9505c05626aeb4942b73d4488a.jpg",
-    title: "Cặp bình rượu SÂM Báo Hoàng Gia",
-    category: "san-pham",
-    desc: "Trưng bày tại phòng tiếp khách showroom Thanh Hoàng Sâm, đạt chuẩn chứng nhận OCOP xứ Thanh.",
-    tag: "Bình Sâm Thượng Hạng",
-  },
-  {
-    id: 10,
-    src: "/images/1790691442314_2251207849705082306_2251207849705082306_9703c4794efb0550246cbeaf4930d7c6.jpg",
-    title: "Bình ngọc cầu tròn SÂM Báo",
-    category: "san-pham",
-    desc: "Tuyệt phẩm bình thuỷ tinh cầu tròn cao cấp tôn vinh dáng thế củ sâm tiến vua Đại Việt.",
-    tag: "Tuyệt Tác Showroom",
-  },
-  {
-    id: 11,
-    src: "/images/1790868362572_2251207849705082306_2251207849705082306_85576a3603bc20c732216a21831ea08e.jpg",
-    title: "Hộp Trà Hoa SÂM Báo Thượng Hạng",
-    category: "san-pham",
-    desc: "Sản phẩm hộp quà tặng đỏ sang trọng, thu hái từ chính những bông hoa sâm Báo nở rộ tại vườn.",
+    desc: "Hộp Trà Hoa Sâm Báo giữ trọn hương thơm thanh khiết, dễ pha thưởng thức mỗi ngày.",
     tag: "Trà Hoa Sâm Báo",
   },
   {
-    id: 12,
-    src: "/images/1790868372636_2251207849705082306_2251207849705082306_056f7e2751b3cd096b51624cd760c1d3.jpg",
-    title: "Hũ SÂM Báo ngâm mật ong rừng",
+    id: 8,
+    src: "/images/sambaomatong.jpg",
+    title: "Sâm Báo Mật Ong hũ thủy tinh",
     category: "san-pham",
-    desc: "Lát sâm tươi ngấm đều mật ong nguyên chất sóng sánh, bồi bổ phổi và tăng cường sinh lực.",
+    desc: "Lát củ Sâm Báo ngâm mật ong nguyên chất, đạt chứng nhận ATTP số 162/2022/ATTP-CNĐK.",
     tag: "Sâm Báo Mật Ong",
-  },
-  {
-    id: 13,
-    src: "/images/1790868367584_2251207849705082306_2251207849705082306_7dfa8c645fdaf56adc9af0c64b6e245b.jpg",
-    title: "Hũ Cao SÂM Báo cô đặc",
-    category: "san-pham",
-    desc: "Tinh chế từ sâm Báo nguyên chất theo phương pháp cô chân không nhiệt độ thấp hiện đại.",
-    tag: "Cao Sâm Báo",
   },
 ];
 
 export default function RealPhotoGalleryPage() {
-  const [filter, setFilter] = useState<"all" | "cay-sam" | "cu-sam" | "san-pham">("all");
+  const [filter, setFilter] = useState<"all" | "cu-sam" | "san-pham">("all");
   const [activePhoto, setActivePhoto] = useState<GalleryItem | null>(null);
 
   const filtered = filter === "all" ? galleryItems : galleryItems.filter((i) => i.category === filter);
@@ -170,9 +128,8 @@ export default function RealPhotoGalleryPage() {
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           {[
             { key: "all", label: "Tất cả hình ảnh" },
-            { key: "cay-sam", label: "🌿 Cây Sâm & Vườn Hoa Sâm" },
             { key: "cu-sam", label: "🌱 Củ Sâm & Thu Hoạch" },
-            { key: "san-pham", label: "🏺 Bình Rượu & Sản Phẩm" },
+            { key: "san-pham", label: "🏺 Sản Phẩm & Hộp Quà" },
           ].map((tab) => (
             <button
               key={tab.key}

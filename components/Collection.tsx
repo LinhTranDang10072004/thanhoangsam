@@ -6,22 +6,22 @@ import Reveal from "./Reveal";
 
 const lines = [
   {
-    name: "Sâm tươi & khô",
-    href: "/san-pham/sam-bao-tuoi",
-    image: "/images/1790868366520_2251207849705082306_2251207849705082306_12e9c0679cccb508ea80bd7c4771925b.jpg",
-    hoverImage: "/images/1790868371239_2251207849705082306_2251207849705082306_833bcb60ad4056b1853e8e6988ea227b.jpg",
+    name: "Củ Sâm Báo",
+    href: "/san-pham/cu-sam-bao",
+    image: "/images/cusambao.jpg",
+    hoverImage: "/images/cusambao2.jpg",
   },
   {
-    name: "Cao Sâm Báo",
-    href: "/san-pham/cao-sam-bao",
-    image: "/images/1790868367584_2251207849705082306_2251207849705082306_7dfa8c645fdaf56adc9af0c64b6e245b.jpg",
-    hoverImage: "/images/1790868363686_2251207849705082306_2251207849705082306_a481ed59910d42ae15e5b01469c45ac5.jpg",
+    name: "Sâm Báo Mật Ong & Trà",
+    href: "/san-pham/sam-bao-mat-ong",
+    image: "/images/sambaomatong.jpg",
+    hoverImage: "/images/trahaosambao.jpg",
   },
   {
-    name: "Rượu Sâm Báo",
-    href: "/san-pham/ruou-sam-bao",
-    image: "/images/1790868361308_2251207849705082306_2251207849705082306_d3293c3e738aa15a56b43cc93588b4ec.jpg",
-    hoverImage: "/images/1790868362572_2251207849705082306_2251207849705082306_85576a3603bc20c732216a21831ea08e.jpg",
+    name: "Thanh Hoa Thịnh Vượng",
+    href: "/san-pham/thanh-hoa-thinh-vuong",
+    image: "/images/thanhhoathinhvuong.jpg",
+    hoverImage: "/images/thanhhoathinhvuong2.jpg",
   },
 ];
 

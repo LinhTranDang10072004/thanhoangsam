@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { productTypes, products, type Product } from "@/lib/data";
+import { isLegacyCatalog, productTypes, products, type Product } from "@/lib/data";
 import { createClient } from "@/lib/supabase/client";
 import ProductCard from "./ProductCard";
 
@@ -44,7 +44,7 @@ export default function ProductFilter() {
         const res = await fetch("/api/admin/products");
         if (res.ok) {
           const json = await res.json();
-          if (json.products && json.products.length > 0) {
+          if (json.products && !isLegacyCatalog(json.products as Product[])) {
             setAllProducts(json.products as Product[]);
             return;
           }
@@ -56,7 +56,7 @@ export default function ProductFilter() {
           .select("*")
           .order("created_at", { ascending: false });
 
-        if (!error && data && data.length > 0) {
+        if (!error && data && !isLegacyCatalog(data as Product[])) {
           setAllProducts(data as Product[]);
         }
       } catch (err) {

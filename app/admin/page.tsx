@@ -3,7 +3,17 @@
 import { useState, useEffect } from "react";
 import { useAuth, Profile } from "@/components/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
-import { lots, products as fallbackProducts, type Product, type Variant, type ProductType, vnd, minPrice } from "@/lib/data";
+import {
+  lots,
+  products as fallbackProducts,
+  productTypes,
+  isLegacyCatalog,
+  type Product,
+  type Variant,
+  type ProductType,
+  vnd,
+  minPrice,
+} from "@/lib/data";
 import {
   Users,
   ShieldAlert,
@@ -86,17 +96,14 @@ export interface RevenueStats {
 
 // Danh sách ảnh thực tế có sẵn trong hệ thống để chọn nhanh
 const availableImages = [
-  "/images/1790691441898_2251207849705082306_2251207849705082306_7a2293e702ff67d82a4a3b2886011494.jpg",
-  "/images/1790691441922_2251207849705082306_2251207849705082306_49add4d443a5310c1f040d1325d4d802.jpg",
-  "/images/1790691441975_2251207849705082306_2251207849705082306_97f1219099e9b56dc9c0c7e8d40bec80.jpg",
-  "/images/1790691441998_2251207849705082306_2251207849705082306_a8baaafcabe1bc4601e12128627d81b0.jpg",
-  "/images/1790691442022_2251207849705082306_2251207849705082306_6ad8864197f32490ffac32f52b5b6ebd.jpg",
-  "/images/1790691442045_2251207849705082306_2251207849705082306_8df163c6132ac12d701e8c1d5c6145fa.jpg",
-  "/images/1790691442069_2251207849705082306_2251207849705082306_38971826cc8331ac9d7612bd266f8633.jpg",
-  "/images/1790691442095_2251207849705082306_2251207849705082306_6d97ca5064721c8d9a1349080f124d78.jpg",
-  "/images/1790691442119_2251207849705082306_2251207849705082306_aedb7d95c80a1affc750e1ba7ce42898.jpg",
-  "/images/1790691442144_2251207849705082306_2251207849705082306_7c4ce215dbe2225f393b15647133cb84.jpg",
-  "/images/1790691442264_2251207849705082306_2251207849705082306_51677dc509da9a7f2ae3b3b674ae2c8a.jpg",
+  "/images/cusambao.jpg",
+  "/images/cusambao2.jpg",
+  "/images/cusambao3.jpg",
+  "/images/ruousambao.jpg",
+  "/images/trahaosambao.jpg",
+  "/images/sambaomatong.jpg",
+  "/images/thanhhoathinhvuong.jpg",
+  "/images/thanhhoathinhvuong2.jpg",
 ];
 
 // Hàm chuyển tiêu đề có dấu thành slug không dấu
@@ -155,8 +162,8 @@ export default function AdminDashboardPage() {
   const [productForm, setProductForm] = useState<Partial<Product>>({
     name: "",
     slug: "",
-    type: "Sâm tươi",
-    age: "3 năm tuổi",
+    type: "Củ sâm Báo",
+    age: "Sâm Báo Núi Báo",
     image: availableImages[0],
     summary: "",
     detail: "",
@@ -205,13 +212,14 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch("/api/admin/products");
       const data = await res.json();
-      if (res.ok && data.products && data.products.length > 0) {
+      if (res.ok && data.products && !isLegacyCatalog(data.products as Product[])) {
         setProductList(data.products as Product[]);
       } else {
         const local = localStorage.getItem("ths_custom_products");
         if (local) {
           try {
-            setProductList(JSON.parse(local));
+            const parsed = JSON.parse(local) as Product[];
+            setProductList(isLegacyCatalog(parsed) ? fallbackProducts : parsed);
           } catch {
             setProductList(fallbackProducts);
           }
@@ -344,16 +352,13 @@ export default function AdminDashboardPage() {
     setProductForm({
       name: "",
       slug: "",
-      type: "Sâm tươi",
-      age: "3 năm tuổi",
+      type: "Củ sâm Báo",
+      age: "Sâm Báo Núi Báo",
       image: availableImages[0],
       summary: "",
       detail: "",
       usage: "",
-      variants: [
-        { label: "500g", price: 450000 },
-        { label: "1kg", price: 850000 },
-      ],
+      variants: [{ label: "1kg", price: 1300000 }],
       audience: ["Người cao tuổi", "Nam", "Nữ"],
       needs: ["Tăng sức đề kháng", "Bồi bổ cơ thể"],
     });
@@ -379,7 +384,7 @@ export default function AdminDashboardPage() {
     const payload: Product = {
       name: productForm.name.trim(),
       slug: productForm.slug.trim(),
-      type: (productForm.type as ProductType) || "Sâm tươi",
+      type: (productForm.type as ProductType) || "Củ sâm Báo",
       age: productForm.age || "3 năm tuổi",
       image: productForm.image || availableImages[0],
       summary: productForm.summary || "",
@@ -1290,7 +1295,7 @@ CREATE POLICY "Admin can update orders" ON public.orders FOR UPDATE USING (true)
 
               <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto">
                 <Filter className="h-3.5 w-3.5 text-[var(--gold)] shrink-0" />
-                {["all", "Sâm tươi", "Sâm khô", "Cao sâm", "Rượu sâm"].map((t) => (
+                {["all", ...productTypes].map((t) => (
                   <button
                     key={t}
                     type="button"
@@ -1678,10 +1683,11 @@ CREATE POLICY "Admin can update orders" ON public.orders FOR UPDATE USING (true)
                     onChange={(e) => setProductForm({ ...productForm, type: e.target.value as ProductType })}
                     className="w-full rounded-xl border border-[var(--gold)]/40 bg-black/80 px-3 py-2 text-white focus:border-[var(--gold)] outline-none"
                   >
-                    <option value="Sâm tươi">Sâm tươi</option>
-                    <option value="Sâm khô">Sâm khô</option>
-                    <option value="Cao sâm">Cao sâm</option>
-                    <option value="Rượu sâm">Rượu sâm</option>
+                    {productTypes.map((pt) => (
+                      <option key={pt} value={pt}>
+                        {pt}
+                      </option>
+                    ))}
                   </select>
                 </div>
 

@@ -113,7 +113,7 @@ export async function POST(request: Request) {
     const payload = {
       slug: String(slug).trim(),
       name: String(name).trim(),
-      type: type || "Sâm tươi",
+      type: type || "Củ sâm Báo",
       age: age || "3 năm tuổi",
       image: image || "",
       summary: summary || "",
