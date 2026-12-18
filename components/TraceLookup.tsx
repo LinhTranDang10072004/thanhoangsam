@@ -14,12 +14,6 @@ const certs = [
 ];
 
 const lotExtras: Record<string, { sku: string; saponin: string; image: string; slug: string }> = {
-  "SB-2026-0915": {
-    sku: "THS-CS-01",
-    saponin: "18.4 mg/g (Chuẩn Dược điển loại 1)",
-    image: "/images/cusambao.jpg",
-    slug: "cu-sam-bao",
-  },
   "RS-2026-0718": {
     sku: "THS-RS-02",
     saponin: "15.6 mg/g (Ngâm ủ truyền thống)",
@@ -196,7 +190,7 @@ export default function TraceLookup() {
             onKeyDown={(event) => {
               if (event.key === "Enter") check();
             }}
-            placeholder="Nhập mã lô (VD: SB-2026-0915)..."
+            placeholder="Nhập mã lô (VD: MO-2026-1002)..."
             aria-label="Mã lô"
             className="flex-1 min-w-[240px] rounded-xl border border-[var(--gold)]/60 bg-black/60 px-4 py-3 text-sm text-white placeholder-stone-400 outline-none focus:border-[var(--gold)] font-mono"
           />

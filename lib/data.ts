@@ -1,6 +1,5 @@
 export type Variant = { label: string; price: number };
 export type ProductType =
-  | "Củ sâm Báo"
   | "Rượu sâm"
   | "Trà hoa sâm"
   | "Sâm ngâm mật ong"
@@ -23,7 +22,6 @@ export type Product = {
 export const audiences = ["Người cao tuổi", "Người tập thể thao", "Nam", "Nữ"] as const;
 export const needs = ["Tăng sức đề kháng", "Cải thiện giấc ngủ", "Bồi bổ cơ thể"] as const;
 export const productTypes: ProductType[] = [
-  "Củ sâm Báo",
   "Rượu sâm",
   "Trà hoa sâm",
   "Sâm ngâm mật ong",
@@ -31,21 +29,6 @@ export const productTypes: ProductType[] = [
 ];
 
 export const products: Product[] = [
-  {
-    slug: "cu-sam-bao",
-    name: "Củ Sâm Báo",
-    type: "Củ sâm Báo",
-    audience: ["Người cao tuổi", "Nam", "Nữ", "Người tập thể thao"],
-    needs: ["Tăng sức đề kháng", "Bồi bổ cơ thể"],
-    age: "Sâm Báo Núi Báo",
-    image: "/images/cusambao.jpg",
-    summary: "Củ Sâm Báo tươi nguyên gốc trồng tại Núi Báo, Vĩnh Lộc, đóng hộp lụa sang trọng.",
-    detail:
-      "Củ Sâm Báo tuyển chọn thu hoạch chính vụ từ vùng trồng Núi Báo (Vĩnh Lộc, Thanh Hóa), rễ đẹp, giàu dưỡng chất và saponin tự nhiên. Phù hợp chế biến món ăn bồi bổ hằng ngày, ngâm rượu, ngâm mật ong hoặc làm quà biếu sức khỏe.",
-    usage:
-      "Rửa sạch, thái lát mỏng. Có thể hầm gà, hãm nước ấm, ngâm mật ong hoặc ngâm rượu. Không dùng thay thuốc.",
-    variants: [{ label: "1kg", price: 1300000 }],
-  },
   {
     slug: "ruou-sam-bao",
     name: "Rượu Sâm Báo",
@@ -158,14 +141,6 @@ export type Lot = {
 
 export const lots: Lot[] = [
   {
-    code: "SB-2026-0915",
-    product: "Củ Sâm Báo",
-    place: "Núi Báo, xã Vĩnh Hùng, huyện Vĩnh Lộc, Thanh Hóa",
-    harvest: "15/09/2026",
-    packed: "16/09/2026",
-    note: "Củ Sâm Báo tươi nguyên gốc đóng hộp lụa vàng, gắn mã lô truy xuất.",
-  },
-  {
     code: "RS-2026-0718",
     product: "Rượu Sâm Báo",
     place: "Hầm ngâm Vĩnh Lộc, Thanh Hóa",
@@ -205,14 +180,17 @@ export function findLot(code: string) {
 }
 
 export function getProduct(slug: string) {
-  const normalizedSlug = slug === "sam-bao-tuoi" ? "cu-sam-bao" : slug;
-  return products.find((product) => product.slug === normalizedSlug);
+  return products.find((product) => product.slug === slug);
 }
 
 export function isLegacyCatalog(items: Product[]) {
   return (
     items.length === 0 ||
-    items.some((p) => typeof p.image === "string" && p.image.includes("/images/1790")) ||
+    items.some(
+      (p) =>
+        (typeof p.image === "string" && p.image.includes("/images/1790")) ||
+        p.slug === "cu-sam-bao"
+    ) ||
     !items.some((p) => p.slug === "thanh-hoa-thinh-vuong")
   );
 }

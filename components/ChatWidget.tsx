@@ -14,7 +14,7 @@ const greeting: Msg = {
 };
 
 const quickQuestions = [
-  "Củ Sâm Báo giá bao nhiêu 1kg?",
+  "Rượu Sâm Báo giá bao nhiêu?",
   "Hộp quà Thanh Hoa Thịnh Vượng gồm những gì?",
   "Người cao tuổi nên dùng loại sâm nào?",
   "Cách dùng Sâm Báo Mật Ong chuẩn nhất?",

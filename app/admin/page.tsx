@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
   const [productForm, setProductForm] = useState<Partial<Product>>({
     name: "",
     slug: "",
-    type: "Củ sâm Báo",
+    type: "Rượu sâm",
     age: "Sâm Báo Núi Báo",
     image: availableImages[0],
     summary: "",
@@ -352,7 +352,7 @@ export default function AdminDashboardPage() {
     setProductForm({
       name: "",
       slug: "",
-      type: "Củ sâm Báo",
+      type: "Rượu sâm",
       age: "Sâm Báo Núi Báo",
       image: availableImages[0],
       summary: "",
@@ -384,7 +384,7 @@ export default function AdminDashboardPage() {
     const payload: Product = {
       name: productForm.name.trim(),
       slug: productForm.slug.trim(),
-      type: (productForm.type as ProductType) || "Củ sâm Báo",
+      type: (productForm.type as ProductType) || "Rượu sâm",
       age: productForm.age || "3 năm tuổi",
       image: productForm.image || availableImages[0],
       summary: productForm.summary || "",

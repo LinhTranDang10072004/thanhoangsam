@@ -42,10 +42,6 @@ interface ProductPreset {
 
 // Media gallery cho từng lô – video tư liệu thực tế từ /public/images/
 const lotMediaMap: Record<string, Array<{ type: "image" | "video"; src: string; thumb?: string }>> = {
-  "SB-2026-0915": [
-    { type: "video", src: "/images/nguon-goc-chung-nhan-1.mp4" },
-    { type: "video", src: "/images/nguon-goc-chung-nhan-2.mp4" },
-  ],
   "RS-2026-0718": [
     { type: "video", src: "/images/nguon-goc-chung-nhan-2.mp4" },
     { type: "video", src: "/images/nguon-goc-chung-nhan-1.mp4" },
@@ -65,7 +61,6 @@ const lotMediaMap: Record<string, Array<{ type: "image" | "video"; src: string; 
 };
 
 const lotExtras: Record<string, { sku: string; saponin: string; image: string; slug: string }> = {
-  "SB-2026-0915": { sku: "THS-CS-01", saponin: "18.4 mg/g (Dược điển loại 1)", image: "/images/cusambao.jpg", slug: "cu-sam-bao" },
   "RS-2026-0718": { sku: "THS-RS-02", saponin: "15.6 mg/g (Ngâm ủ truyền thống)", image: "/images/ruousambao.jpg", slug: "ruou-sam-bao" },
   "TH-2026-1001": { sku: "THS-TH-03", saponin: "16.8 mg/g (Trà Hoa Sâm Báo)", image: "/images/trahaosambao.jpg", slug: "tra-hoa-sam" },
   "MO-2026-1002": { sku: "THS-MO-04", saponin: "21.5 mg/g (Ngâm mật ong rừng)", image: "/images/sambaomatong.jpg", slug: "sam-bao-mat-ong" },
@@ -73,7 +68,6 @@ const lotExtras: Record<string, { sku: string; saponin: string; image: string; s
 };
 
 const productPresets: ProductPreset[] = [
-  { name: "Củ Sâm Báo (Hộp 1kg)", sku: "THS-CS-01", lotCode: "SB-2026-0915", harvest: "15/09/2026", packed: "16/09/2026", place: "Đỉnh núi Báo, xã Vĩnh Hùng, Vĩnh Lộc, Thanh Hóa", saponin: "18.4 mg/g (Dược điển loại 1)", image: "/images/cusambao.jpg", slug: "cu-sam-bao" },
   { name: "Rượu Sâm Báo", sku: "THS-RS-02", lotCode: "RS-2026-0718", harvest: "18/07/2026", packed: "18/09/2026", place: "Hầm ủ rượu truyền thống Vĩnh Lộc", saponin: "15.6 mg/g (Ngâm ủ truyền thống)", image: "/images/ruousambao.jpg", slug: "ruou-sam-bao" },
   { name: "Trà Hoa Sâm Báo", sku: "THS-TH-03", lotCode: "TH-2026-1001", harvest: "20/09/2026", packed: "22/09/2026", place: "Vườn hoa Núi Báo, Vĩnh Lộc, Thanh Hóa", saponin: "16.8 mg/g (Trà Hoa Sâm Báo)", image: "/images/trahaosambao.jpg", slug: "tra-hoa-sam" },
   { name: "Sâm Báo Mật Ong", sku: "THS-MO-04", lotCode: "MO-2026-1002", harvest: "10/08/2026", packed: "25/09/2026", place: "Xưởng ngâm ủ truyền thống Vĩnh Lộc", saponin: "21.5 mg/g (Ngâm mật ong rừng)", image: "/images/sambaomatong.jpg", slug: "sam-bao-mat-ong" },
@@ -207,9 +201,9 @@ export default function QRScanModal({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [selectedPresetIndex, setSelectedPresetIndex] = useState<number>(0);
-  const [customSku, setCustomSku] = useState<string>("THS-ST-01");
-  const [customLot, setCustomLot] = useState<string>("SB-2026-0915");
-  const [customName, setCustomName] = useState<string>("Sâm Báo Tươi Nguyên Củ");
+  const [customSku, setCustomSku] = useState<string>("THS-RS-02");
+  const [customLot, setCustomLot] = useState<string>("RS-2026-0718");
+  const [customName, setCustomName] = useState<string>("Rượu Sâm Báo");
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [originUrl, setOriginUrl] = useState<string>("");
@@ -314,7 +308,7 @@ export default function QRScanModal({
       const dataUrl = event.target?.result as string;
       setCapturedPhotoUrl(dataUrl);
       setCameraActive(false);
-      handleScanCode("SB-2026-0915");
+      handleScanCode("MO-2026-1002");
     };
     reader.readAsDataURL(file);
   };
@@ -499,7 +493,7 @@ export default function QRScanModal({
                     value={inputCode}
                     onChange={(e) => setInputCode(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") handleScanCode(inputCode); }}
-                    placeholder="VD: SB-2026-0915..."
+                    placeholder="VD: MO-2026-1002..."
                     className="flex-1 rounded-xl border border-[var(--gold)]/40 bg-black/60 px-3.5 py-2 text-xs text-white placeholder-stone-400 outline-none focus:border-[var(--gold)] font-mono"
                   />
                   <button

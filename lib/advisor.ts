@@ -43,13 +43,12 @@ export function advise(raw: string): Advice {
 
   if (/ngu|mat ngu|kho ngu|giac ngu|tra/.test(query)) add("tra-hoa-sam");
   if (/de khang|mien dich|om vat|suc khoe/.test(query)) {
-    add("cu-sam-bao");
     add("sam-bao-mat-ong");
+    add("tra-hoa-sam");
   }
   if (/the thao|gym|van dong|tap luyen/.test(query)) add("ruou-sam-bao");
   if (/cao tuoi|bo me|(^| )ong( |$)|(^| )ba( |$)|boi bo|met moi|phuc hoi|mat ong/.test(query)) {
     add("sam-bao-mat-ong");
-    add("cu-sam-bao");
     add("tra-hoa-sam");
   }
   if (/ruou/.test(query) || /(^| )nam( |$)/.test(query)) add("ruou-sam-bao");
@@ -57,12 +56,11 @@ export function advise(raw: string): Advice {
     add("tra-hoa-sam");
     add("sam-bao-mat-ong");
   }
-  if (/cu sam|sam tuoi|hoa vang|cu tuoi/.test(query)) add("cu-sam-bao");
   if (/qua|bieu|tang|tet|hop qua|thinh vuong/.test(query)) add("thanh-hoa-thinh-vuong");
 
   if (/nguon goc|chung nhan|qr|lo hang|truy xuat/.test(query)) {
     return {
-      text: `Mỗi túi hoặc chai có mã lô in trên bao bì. Bác vào trang Nguồn gốc, nhập mã để xem nơi thu hoạch. Mã mẫu để thử: SB-2026-0915.\n${disclaimer}`,
+      text: `Mỗi túi hoặc chai có mã lô in trên bao bì. Bác vào trang Nguồn gốc, nhập mã để xem nơi thu hoạch. Mã mẫu để thử: MO-2026-1002.\n${disclaimer}`,
       links: [{ href: "/nguon-goc", label: "Tra cứu mã lô" }],
     };
   }

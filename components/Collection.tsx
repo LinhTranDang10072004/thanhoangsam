@@ -6,10 +6,10 @@ import Reveal from "./Reveal";
 
 const lines = [
   {
-    name: "Củ Sâm Báo",
-    href: "/san-pham/cu-sam-bao",
-    image: "/images/cusambao.jpg",
-    hoverImage: "/images/cusambao2.jpg",
+    name: "Rượu Sâm Báo",
+    href: "/san-pham/ruou-sam-bao",
+    image: "/images/ruousambao.jpg",
+    hoverImage: "/images/thanhhoathinhvuong.jpg",
   },
   {
     name: "Sâm Báo Mật Ong & Trà",
